@@ -567,7 +567,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.05-1105';
+const APP_VERSION = '2026.12.05-1118';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3786,7 +3786,7 @@ function captionText(lg) { lg = lg || resLang(); const st = tripStats(), ti = to
     `\n\n#mundomaya #roadtrip #mexico #yucatan #belize #guatemala #elsalvador #honduras #mayaruins #cenote #reisen #travelcouple`; }
 /* ================= Automatischer Abgleich über JSONBin ================= */
 const JB = 'https://api.jsonbin.io/v3/b';
-const JB_BIN_DEFAULT = T.id === 'mundo-maya' ? '6adc8ffeffd5d16053881138' : T.id === 'asien-winter' ? '6aec4b97ac6210605a6e8277' : '';
+const JB_BIN_DEFAULT = T.id === 'mundo-maya' ? '6adc8ffeffd5d16053881138' : (T.id === 'asien-winter' || T.id === 'bulgarien') ? '6aec4b97ac6210605a6e8277' : '';
 const JB_OLD_BINS = T.id === 'asien-winter' ? ['6ade6e9aac6210605a51936c', '6aec4884ac6210605a6e7a03'] : [];
 /* Ein Speicher für mehrere Reisen: { app, v: 2, trips: { [id]: state } } + Altformat (trip/state) für ältere App-Versionen */
 let JB_OTHERS = {};
@@ -3987,6 +3987,11 @@ $$('.tab').forEach((b) => b.onclick = () => { if (b.dataset.v === 'plan') RET = 
     } }
   await updGate();
   VIEWER = !!(S.cloud && S.cloud.ro);
+  /* Bulgarien wie Ostasien: Abgleich, Fotodienst, Standort und Teilen-Einstellungen beim ersten Start übernehmen (gemeinsamer Speicher) */
+  if (!VIEWER && IS_BG) { try { const o = await storeGetKey('rhyme:asien-winter:state'); if (o) { let ch = false; const c = o.cloud || {};
+    if (!(S.cloud && S.cloud.on && S.cloud.key) && c.on && c.key && !c.ro) { S.cloud = Object.assign({}, S.cloud, { bin: JB_BIN_DEFAULT || c.bin, key: c.key, kind: c.kind || 'master', on: true, err: null, shareKey: c.shareKey, shareLang: c.shareLang, shareShowMoney: c.shareShowMoney }); ch = true; }
+    const os = o.settings || {}; for (const k of ['cld', 'names', 'autoPos', 'device', 'me', 'unsplashKey', 'pexelsKey', 'updUrl', 'photos']) { const cur = S.settings[k]; const empty = cur == null || cur === '' || (k === 'cld' && !(cur && cur.cloud)); if (os[k] != null && os[k] !== '' && empty) { S.settings[k] = os[k]; ch = true; } }
+    if (ch) await store.set(S); } } catch (e) {} }
   if (VIEWER && !S.settings.lang) { const sp0 = document.getElementById('splash'); if (sp0) sp0.remove(); await setLang(await langPicker()); }
   LANG = VIEWER && S.settings.lang === 'zh' ? 'zh' : 'de'; document.documentElement.classList.toggle('lang-zh', LANG === 'zh'); document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'de';
   if (VIEWER && !(S.settings.viewerName || '').trim()) { const sp1 = document.getElementById('splash'); if (sp1) sp1.remove(); S.settings.viewerName = await namePicker(); await store.set(S); }
