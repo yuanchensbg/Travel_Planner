@@ -11,7 +11,7 @@ async function hosts() { try { const r = await caches.open('rhyme-config').then(
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return; const u = new URL(e.request.url);
   if (u.origin === location.origin) {
-    const nav = e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('/index.html');
+    const nav = !u.searchParams.has('nv') && (e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('/index.html'));
     e.respondWith((async () => {
       if (nav) { const o = await caches.open('rhyme-override').then((c) => c.match('override')); if (o) return o; }
       try { const r = await fetch(e.request); const cp = r.clone(); caches.open(C).then((c) => c.put(e.request, cp)); return r; }
