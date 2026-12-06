@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.06-1117';
+const APP_VERSION = '2026.12.06-1122';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3516,7 +3516,7 @@ async function checkUpdate(manual) {
   if (!navigator.onLine) { if (manual) toast('Kein Netz'); return; }
   try { const html = await fetchUpd(u), v = verOf(html); if (!v || !/<html/i.test(html)) throw new Error('Unter der Adresse liegt keine Meridian-App');
     S.settings.updChecked = now(); await persist(true);
-    if (v > APP_VERSION) { UPD = { v, html }; head(); UPD_TOLD = v; showUpdGate(); }
+    if (v > APP_VERSION) { UPD = { v, html }; head(); UPD_TOLD = v; if (VIEWER && !manual && updOK() && navigator.serviceWorker.controller) { try { const c = await caches.open('rhyme-override'); await c.put('override', new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); setTimeout(() => location.reload(), 300); return; } catch (e) {} } showUpdGate(); }
     else { UPD = null; if (manual) toast('Die App ist aktuell'); }
   } catch (e) { if (manual) toast('Update-Prüfung: ' + e.message); }
   const el = $('#upd-status'); if (el) el.innerHTML = updStatus();
@@ -3614,6 +3614,10 @@ async function installUpdate() {
   if (!updOK() || !navigator.serviceWorker.controller) return toast('Das geht nur in der installierten App (Netlify-Adresse, einmal neu geöffnet)');
   await installHtml(UPD.html, UPD.v);
 }
+/* Liegt auf der eigenen Adresse eine neuere Version als das installierte Update? Dann das Update verwerfen, damit die neue Datei gilt */
+async function siteNewer() { try { if (!navigator.onLine || !(await caches.open('rhyme-override').then((c) => c.match('override')))) return;
+  const r = await fetch(location.pathname + '?nv=' + now(), { cache: 'no-store' }); if (!r.ok) return; const v = verOf(await r.text());
+  if (v && v > APP_VERSION) { await caches.delete('rhyme-override'); location.reload(); } } catch (e) {} }
 async function resetUpdate() { try { await caches.delete('rhyme-override'); } catch (e) {} toast('Originalversion wiederhergestellt'); setTimeout(() => location.reload(), 600); }
 /* ================= Sicherungen ================= */
 const BKEY = `rhyme:${T.id}:backups`;
@@ -4028,7 +4032,7 @@ async function cloudConnect(code) {
 }
 const updMaybe = (minGap) => { if (updOK() && navigator.onLine && now() - LAST_UPD > minGap) checkUpdate(false); };
 setInterval(() => { if (document.visibilityState === 'visible') { syncNow(false); updMaybe(30 * 6e4); } }, 5 * 60 * 1000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { syncNow(false); updMaybe(10 * 6e4); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { syncNow(false); updMaybe(VIEWER ? 3 * 6e4 : 10 * 6e4); siteNewer(); } });
 window.addEventListener('pageshow', (e) => { if (e.persisted) updMaybe(10 * 6e4); });
 window.addEventListener('online', () => updMaybe(6e4));
 window.addEventListener('online', () => syncNow(false));
@@ -4138,6 +4142,7 @@ $$('.tab').forEach((b) => b.onclick = () => { if (b.dataset.v === 'plan') RET = 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => { if (!p) navigator.storage.persist(); }); } catch (e) {}
   if (updOK()) checkUpdate(false);
   if (updOK()) navigator.serviceWorker.register('sw.js').catch(() => {});
+  setTimeout(siteNewer, 2500);
 })();
 
 </script>
