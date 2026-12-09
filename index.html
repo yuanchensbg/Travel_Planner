@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.09-1628';
+const APP_VERSION = '2026.12.09-1636';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3633,6 +3633,11 @@ const recovList = () => [...new Set([...RECOV_DEFAULT, ...JB_OLD_BINS, ...((S.cl
 async function jbGetMeta(bin, ver) { try { const r = await fetch(`${JB}/${bin}/${ver || 'latest'}`, { headers: jbHead({ 'X-Bin-Meta': 'true' }) }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
 async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toast('Erst mit dem Abgleich verbinden'); return; }
   const todo = [...new Set(list.filter((b) => /^[a-f0-9]{24}$/i.test(b)))], seen = new Set(), log = []; let total = 0;
+  /* zusätzlich alle Speicher im Konto auflisten (auch Zusatzspeicher, deren IDs niemand notiert hat) */
+  let listed = 0; try { let last = '', guard = 0; while (guard++ < 40) { const r = await fetch(`https://api.jsonbin.io/v3/c/uncategorized/bins${last ? '/' + last : ''}`, { headers: jbHead({ 'X-Sort-Order': 'descending' }) }); if (!r.ok) break; const arr = await r.json(); if (!Array.isArray(arr) || !arr.length) break;
+      for (const it of arr) { const id = (it && (it.record || it.id || (it.metadata && it.metadata.id))) || ''; if (/^[a-f0-9]{24}$/i.test(id) && !todo.includes(id)) { todo.push(id); listed++; } }
+      const nl = arr[arr.length - 1]; const nid = nl && (nl.record || nl.id); if (!nid || nid === last || arr.length < 10) break; last = nid; } } catch (e) {}
+  if (listed) log.push(`Im Konto zusätzlich gefunden: ${listed} Speicher`);
   const cnt = (o) => ['expenses', 'bk2', 'checkins', 'photos', 'docs', 'spots', 'items', 'repay', 'cars'].map((k) => (o[k] || []).length).reduce((a, b) => a + b, 0) + Object.keys(o.hotels || {}).length + Object.keys(o.bookings || {}).length + Object.keys(o.notes || {}).length;
   let sub = []; const take = (st, where) => { if (!st || typeof st !== 'object') return; const n = mergeState(st); total += n; if (n) sub.push(`  + ${n} Einträge aus ${where}`); };
   for (let qi = 0; qi < todo.length; qi++) { const bin = todo[qi]; if (seen.has(bin)) continue; seen.add(bin); sub = [];
@@ -4050,7 +4055,8 @@ async function syncNow(manual) {
     if (!c.ro && (n || DIRTY || !mine || ahead)) {
       for (let tries = 0; ; tries++) {
         await partsWrite(c);
-        const w = await fetch(`${JB}/${c.bin}`, { method: 'PUT', headers: jbHead({ 'Content-Type': 'application/json' }), body: JSON.stringify(cloudBody()) });
+        let w; try { w = await fetch(`${JB}/${c.bin}`, { method: 'PUT', headers: jbHead({ 'Content-Type': 'application/json' }), body: JSON.stringify(cloudBody()) }); }
+        catch (fe) { /* zu große Anfragen werden oft ohne CORS-Antwort abgewiesen → "Failed to fetch": dann aufteilen statt aufgeben */ if (navigator.onLine && cloudKB() > 80 && tries < 8) { const nm0 = cloudSplit(c); if (nm0) { await store.set(S); continue; } } throw fe; }
         if (w.ok) { JB_CARRY = {}; break; }
         let why = ''; try { const j = await w.json(); why = (j && j.message) || ''; } catch (e) {} const kb = cloudKB();
         const big = w.status === 413 || (w.status === 403 && (/size|large|\bkb\b|\bmb\b|exceed/i.test(why) || !/request|quota|key|permission|access|auth|unauthori/i.test(why)));
