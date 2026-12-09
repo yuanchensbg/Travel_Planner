@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.09-1636';
+const APP_VERSION = '2026.12.09-1641';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3628,11 +3628,17 @@ async function resetUpdate() { try { await caches.delete('rhyme-override'); } ca
 
 /* ================= Daten aus alten Speichern zurückholen (nur hinzufügen, nie löschen) ================= */
 const RECOV_DEFAULT = T.id === 'asien-winter' ? ['6af8d1c1ffd5d16053c1d684', '6b1971c675de94618d4e8e02', '6af8e2e1ffd5d16053c1eefb', '6aec85deac6210605a6f3dbe', '6aec85cfac6210605a6f3d85', '6aec7ccaffd5d16053a8d120', '6aec4be8ac6210605a6e835a', '6aec4b97ac6210605a6e8277', '6aec4b03ac6210605a6e80ae', '6aec4884ac6210605a6e7a03', '6ade7d14ac6210605a51ac39', '6ade6e9aac6210605a51936c'] : [];
-let RECOV_OUT = '';
+let RECOV_OUT = '', RC_LIMIT = false;
 const recovList = () => [...new Set([...RECOV_DEFAULT, ...JB_OLD_BINS, ...((S.cloud && S.cloud.prevBins) || []), ...(S.cloud && S.cloud.bin ? [S.cloud.bin] : [])])];
-async function jbGetMeta(bin, ver) { try { const r = await fetch(`${JB}/${bin}/${ver || 'latest'}`, { headers: jbHead({ 'X-Bin-Meta': 'true' }) }); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } }
+let RC_ERR = {}; const rcWait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* behutsam lesen: Pause zwischen Anfragen, bei „zu viele Anfragen“ oder Netzfehler mit Wartezeit erneut versuchen */
+async function jbGetMeta(bin, ver) { for (let a = 0; a < 4; a++) { await rcWait(a ? 1500 * 2 ** a : 350);
+    try { const r = await fetch(`${JB}/${bin}/${ver || 'latest'}`, { headers: jbHead({ 'X-Bin-Meta': 'true' }) }); if (r.ok) { delete RC_ERR[bin]; return await r.json(); }
+      let why = ''; try { why = ((await r.json()) || {}).message || ''; } catch (e) {} RC_ERR[bin] = `${r.status}${why ? ': ' + why : ''}`;
+      if (r.status === 429 || r.status >= 500) continue; return null; }
+    catch (e) { RC_ERR[bin] = 'keine Antwort (Netz/zu viele Anfragen)'; } } return null; }
 async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toast('Erst mit dem Abgleich verbinden'); return; }
-  const todo = [...new Set(list.filter((b) => /^[a-f0-9]{24}$/i.test(b)))], seen = new Set(), log = []; let total = 0;
+  const todo = [...new Set(list.filter((b) => /^[a-f0-9]{24}$/i.test(b)))], seen = new Set(), log = []; let total = 0; RC_LIMIT = false; RC_ERR = {};
   /* zusätzlich alle Speicher im Konto auflisten (auch Zusatzspeicher, deren IDs niemand notiert hat) */
   let listed = 0; try { let last = '', guard = 0; while (guard++ < 40) { const r = await fetch(`https://api.jsonbin.io/v3/c/uncategorized/bins${last ? '/' + last : ''}`, { headers: jbHead({ 'X-Sort-Order': 'descending' }) }); if (!r.ok) break; const arr = await r.json(); if (!Array.isArray(arr) || !arr.length) break;
       for (const it of arr) { const id = (it && (it.record || it.id || (it.metadata && it.metadata.id))) || ''; if (/^[a-f0-9]{24}$/i.test(id) && !todo.includes(id)) { todo.push(id); listed++; } }
@@ -3641,7 +3647,7 @@ async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toa
   const cnt = (o) => ['expenses', 'bk2', 'checkins', 'photos', 'docs', 'spots', 'items', 'repay', 'cars'].map((k) => (o[k] || []).length).reduce((a, b) => a + b, 0) + Object.keys(o.hotels || {}).length + Object.keys(o.bookings || {}).length + Object.keys(o.notes || {}).length;
   let sub = []; const take = (st, where) => { if (!st || typeof st !== 'object') return; const n = mergeState(st); total += n; if (n) sub.push(`  + ${n} Einträge aus ${where}`); };
   for (let qi = 0; qi < todo.length; qi++) { const bin = todo[qi]; if (seen.has(bin)) continue; seen.add(bin); sub = [];
-    const head = await jbGetMeta(bin); if (!head) { log.push(`${bin}: nicht lesbar (gelöscht oder anderer Account)`); continue; }
+    const head = await jbGetMeta(bin); if (!head) { const er = RC_ERR[bin] || ''; log.push(`${bin}: nicht lesbar — ${/^404/.test(er) ? 'gelöscht' : /^40[13]/.test(er) ? 'kein Zugriff mit diesem Schlüssel (' + er + ')' : er || 'unbekannt'}`); if (/^429|keine Antwort/.test(er)) RC_LIMIT = true; continue; }
     const vmax = (head.metadata && +head.metadata.version) || 0, vers = [null]; for (let v = vmax - 1; v >= 1 && vers.length < 25; v--) vers.push(v);
     let kind = '?';
     for (const v of vers) { const j = v == null ? head : await jbGetMeta(bin, v); if (!j) continue; const o = j.record || j, where = `${bin.slice(-6)}${v == null ? '' : ' v' + v}`;
@@ -3653,7 +3659,7 @@ async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toa
       if (v == null && !vmax) break; }
     log.push(`${bin}: ${kind}${vmax > 1 ? ` · ${Math.min(vmax, 25)} Versionen geprüft` : ''}`, ...sub); }
   if (total) { await store.set(S); try { await syncNow(true); } catch (e) {} }
-  RECOV_OUT = (total ? `✓ ${total} Einträge zurückgeholt und gespeichert.` : 'Keine fehlenden Einträge gefunden — alles, was in den Speichern liegt, ist schon hier.') + '\n\n' + log.join('\n');
+  RECOV_OUT = (total ? `✓ ${total} Einträge zurückgeholt und gespeichert.` : 'Keine fehlenden Einträge gefunden.') + (RC_LIMIT ? '\n⚠️ JSONBin hat Anfragen abgewiesen (zu viele auf einmal oder Kontingent aufgebraucht). In ein paar Minuten nochmal „Jetzt zurückholen“ tippen.' : '') + '\n\n' + log.join('\n');
   toast(total ? `${total} Einträge zurückgeholt` : 'Nichts Neues gefunden'); }
 /* ================= Sicherungen ================= */
 const BKEY = `rhyme:${T.id}:backups`;
