@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.08-0511';
+const APP_VERSION = '2026.12.09-0942';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3880,8 +3880,10 @@ function drawSummary(fmt, withMoney, lg) {
   const serif = 'Georgia, "Times New Roman", serif', sans = '-apple-system, "Helvetica Neue", Arial, sans-serif', M = 90;
   const story = fmt === 'story'; let y = story ? 170 : 120;
   x.fillStyle = '#FBE3E8'; x.font = `600 34px ${sans}`; x.fillText(done ? Lx.done : Lx.on, M, y);
-  y += story ? 110 : 92; x.fillStyle = '#FFFFFF'; x.font = `600 ${story ? 120 : 100}px ${serif}`; x.fillText(T.name, M, y);
-  y += story ? 64 : 54; x.font = `italic 44px ${serif}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(Lx.tag(), M, y);
+  const fit = (t, mx, w, mn, st) => { let z = mx; x.font = st(z); while (z > mn && x.measureText(t).width > w) { z -= 2; x.font = st(z); } return z; };
+  const nm = lg === 'en' ? (RES.nameEn || T.name) : T.name, tw0 = W - 2 * M;
+  y += story ? 110 : 92; x.fillStyle = '#FFFFFF'; fit(nm, story ? 120 : 100, tw0, 58, (z) => `600 ${z}px ${serif}`); x.fillText(nm, M, y);
+  y += story ? 64 : 54; fit(Lx.tag(), 44, tw0, 28, (z) => `italic ${z}px ${serif}`); x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(Lx.tag(), M, y);
   y += 52; x.font = `400 34px ${sans}`; const l = days(), e = l[l.length - 1].dt; x.fillText(`${Lx.dates(l[0].dt, e)}  ·  ${S.settings.names.join(' & ')}`, M, y);
   // Karte
   const favN = Math.min(story ? 3 : 2, st.fav.length), mapTop = y + (story ? 50 : 36);
@@ -3896,10 +3898,15 @@ function drawSummary(fmt, withMoney, lg) {
   const EC2 = { A: '#7FDCD2', B: '#9BE3B4', C: '#F2C46D', D: '#F29C7E', E: '#B9D3DC' }; const seq = l.filter((d) => d.ll && inRegion(d.ll));
   for (let i = 1; i < seq.length; i++) { const a = PX(seq[i - 1].ll), b = PX(seq[i].ll); if (seq[i - 1].night === seq[i].night) continue; const fly = /Flug/.test(seq[i].route || '');
     x.strokeStyle = EC2[seq[i].L] || '#fff'; x.lineWidth = fly ? 3 : 7; x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash(fly ? [14, 12] : []); x.beginPath(); const rg = fly ? null : dayGeo(seq[i]); if (rg) rg.forEach((p, k) => { const q = PX(p); k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); else { x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); } x.stroke(); }
-  x.setLineDash([]); const seen = new Set(); seq.forEach((d) => { if (seen.has(d.night)) return; seen.add(d.night); const [a, b] = PX(d.ll); x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); x.fillStyle = EC2[d.L] || '#fff'; x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill(); });
+  x.setLineDash([]); const seen = new Set(), lab = []; seq.forEach((d) => { if (seen.has(d.night)) return; seen.add(d.night); const [a, b] = PX(d.ll); x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); x.fillStyle = EC2[d.L] || '#fff'; x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill();
+    const n = String(d.night || '').replace(/\s*\(.*\)\s*/g, '').replace(/^(Hotel|Nacht in)\s+/i, '').trim(); if (n && n !== 'Heimflug' && !/Flugzeug|Schlafwagen|Camp/.test(n) && !lab.some((q) => q.n === n || Math.hypot(q.a - a, q.b - b) < 40)) lab.push({ n, a, b }); });
+  x.font = `600 ${story ? 32 : 28}px ${sans}`; x.textBaseline = 'middle'; const rects = [], hit = (r) => rects.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]), lh = story ? 36 : 32;
+  lab.forEach(({ n, a, b }) => { const w = x.measureText(n).width; const R = a + 18 + w > W - 30 ? null : [a + 14, b - lh / 2, a + 22 + w, b + lh / 2], L = a - 18 - w < 30 ? null : [a - 22 - w, b - lh / 2, a - 14, b + lh / 2];
+    const r = R && !hit(R) ? R : L && !hit(L) ? L : null; if (!r) return; rects.push(r); const tx = r[0] + 4;
+    x.lineWidth = 6; x.strokeStyle = 'rgba(8,20,16,.75)'; x.lineJoin = 'round'; x.strokeText(n, tx, b); x.fillStyle = '#FFFFFF'; x.fillText(n, tx, b); }); x.textBaseline = 'alphabetic';
   // Zahlen
   y = mapTop + mapH + (story ? 70 : 40);
-  const tiles = [[kmL(km.auto, lg), Lx.road], [kmL(km.flug, lg), Lx.flown], [String(st.days), Lx.days], [String(st.countries), Lx.countries], [String(st.sites), Lx.sites], [String(st.cenotes), Lx.cenotes]];
+  const tiles = [[kmL(km.auto, lg), Lx.road], [kmL(km.flug, lg), Lx.flown], [String(st.days), Lx.days], ...(st.countries > 1 ? [[String(st.countries), Lx.countries]] : []), [String(st.sites), Lx.sites], [String(st.cenotes), Lx.cenotes]];
   if (st.high && story) tiles.push([(st.high.m).toLocaleString(Lx.loc) + ' m', Lx.high]); if (story) tiles.push([String(st.nights), Lx.nights]);
   if (withMoney && st.spent) tiles.push(['€' + Math.round(st.spent).toLocaleString(Lx.loc), Lx.spent]);
   const cols = 2, tw = (W - 2 * M - 40) / cols, th = story ? 130 : 122;
