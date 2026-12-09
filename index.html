@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.06-1214';
+const APP_VERSION = '2026.12.08-0511';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3820,15 +3820,32 @@ async function gpsStart() {
 }
 async function gpsStop() { if (!GPS) return; navigator.geolocation.clearWatch(GPS.w); try { if (GPS.wl) await GPS.wl.release(); } catch (e) {} GPS = null; await persist(); toast('Aufzeichnung beendet'); moreView('km'); }
 /* ================= Reise-Resümee für Instagram ================= */
-const SITE_RE = !IS_MAYA ? /(Senso-ji|Meiji-Schrein|Fushimi Inari|Goldener Pavillon|Kiyomizu-dera|Tenryu-ji|Silberner Pavillon|Todai-ji|Yasaka|Gyeongbokgung|Himmelstempel|Verbotene Stadt|Sommerpalast|Hängendes Kloster|Yungang|Sophienkathedrale|Burg Matsumoto)/g : /(Chichén Itzá|Ek Balam|Uxmal|Kabah|Labná|Sayil|Cobá|Tulum|Becán|Chicanná|Calakmul|Cahal Pech|Actun Tunichil Muknal|Tikal|Copán|Xunantunich|Kinich Kakmó|Yaxhá)/gi;
-const CEN_RE = !IS_MAYA ? /(Kawaguchi|Shibu Onsen|Okuhida)/g : /(Gran Cenote|Choo-Ha|Tamcach-Ha|Ik Kil|X'Canché|Cenote Azul|Suytun|Zací|Dos Ojos|Calavera|Carwash|Yokdzonot|Oxman)/g
+/* Pro Reise: was gezählt wird, Farben, Text und Hashtags */
+const RES = IS_MAYA ? {
+  site: /(Chichén Itzá|Ek Balam|Uxmal|Kabah|Labná|Sayil|Cobá|Tulum|Becán|Chicanná|Calakmul|Cahal Pech|Actun Tunichil Muknal|Tikal|Copán|Xunantunich|Kinich Kakmó|Yaxhá)/gi,
+  cen: /(Gran Cenote|Choo-Ha|Tamcach-Ha|Ik Kil|X'Canché|Cenote Azul|Suytun|Zací|Dos Ojos|Calavera|Carwash|Yokdzonot|Oxman)/g,
+  siteL: { de: 'Maya-Stätten', en: 'Maya sites' }, cenL: { de: 'Cenoten', en: 'cenotes' }, tagEn: 'From Yucatán to Copán', grad: ['#0F6F6C', '#082E2C'], emo: '🌴',
+  high: { re: /3\.976/, m: 3976, de: 'Sonnenaufgang auf dem Acatenango auf 3.976 m 🌋', en: 'sunrise on Acatenango at 3,976 m 🌋' },
+  tags: { de: '#mundomaya #roadtrip #mexico #yucatan #belize #guatemala #elsalvador #honduras #mayaruins #cenote #reisen #travelcouple', en: '#mundomaya #roadtrip #mexico #yucatan #belize #guatemala #elsalvador #honduras #mayaruins #cenote #travelcouple #centralamerica' } }
+: IS_BG ? {
+  site: /(Rila-Kloster|Alexander-Newski|Römisches Theater|Bojana|Festung Belogradchik|Sweta Nedelja|Rotunde)/g,
+  cen: /(Stob|Prohodna|Belogradchik-Felsen|Felsen von Belogradchik|Devetashka)/g,
+  siteL: { de: 'Klöster & Festungen', en: 'monasteries & fortresses' }, cenL: { de: 'Naturwunder', en: 'natural wonders' }, tagEn: 'Monasteries, rocks and Romans in four days', nameEn: 'Bulgaria in winter', grad: ['#2E5A45', '#10241B'], emo: '❄️',
+  high: null, intro: { de: 'Von Sofia über die Erdpyramiden von Stob ins Rila-Kloster, ins römische Plovdiv und zur Prohodna-Höhle mit den „Augen Gottes“, zum Schluss die roten Felsen von Belogradchik.', en: 'From Sofia to the Stob earth pyramids and Rila Monastery, Roman Plovdiv and the “Eyes of God” at Prohodna cave, ending with the red rocks of Belogradchik.' },
+  tags: { de: '#bulgarien #bulgaria #roadtrip #wintertravel #rilamonastery #plovdiv #prohodna #eyesofgod #belogradchik #sofia #balkans #travelcouple', en: '#bulgaria #roadtrip #wintertravel #rilamonastery #plovdiv #prohodna #eyesofgod #belogradchik #sofia #balkans #visitbulgaria #travelcouple' } }
+: {
+  site: /(Senso-ji|Meiji-Schrein|Fushimi Inari|Goldener Pavillon|Kiyomizu-dera|Tenryu-ji|Silberner Pavillon|Todai-ji|Yasaka|Gyeongbokgung|Himmelstempel|Verbotene Stadt|Sommerpalast|Hängendes Kloster|Yungang|Sophienkathedrale|Burg Matsumoto)/g,
+  cen: /(Kawaguchi|Shibu Onsen|Okuhida)/g,
+  siteL: { de: 'Tempel & Paläste', en: 'temples & palaces' }, cenL: { de: 'Onsen-Orte', en: 'onsen towns' }, tagEn: null, nameEn: 'Winter in East Asia', grad: ['#22314F', '#0E1626'], emo: '⛩️',
+  high: { re: /2\.156/, m: 2156, de: 'Schnee auf dem Shin-Hotaka auf 2.156 m 🏔️', en: 'snow on Shin-Hotaka at 2,156 m 🏔️' },
+  tags: { de: '#japan #korea #china #philippinen #ostasien #wintertravel #roadtrip #kyoto #seoul #harbin #bohol #reisen #travelcouple', en: '#japan #korea #china #philippines #eastasia #wintertravel #kyoto #seoul #harbin #greatwall #bohol #travelcouple' } };
 function tripStats() {
   const l = days(), sites = new Set(), cen = new Set();
-  l.forEach((d) => progRows(d).forEach((p) => { const t = `${p.text} ${p.place || ''}`; (t.match(SITE_RE) || []).forEach((m) => sites.add(m.toLowerCase()));
-    (t.match(CEN_RE) || []).forEach((m) => cen.add(m.toLowerCase().replace(/^cenote\s+/, ''))); }));
+  l.forEach((d) => progRows(d).forEach((p) => { const t = `${p.text} ${p.place || ''}`; (t.match(RES.site) || []).forEach((m) => sites.add(m.toLowerCase()));
+    (t.match(RES.cen) || []).forEach((m) => cen.add(m.toLowerCase().replace(/^cenote\s+/, ''))); }));
   const nights = new Set(l.map((d) => d.night).filter((n) => n && n !== 'Heimflug' && !/Camp|Flugzeug|Schlafwagen/.test(n)));
   let borders = 0; l.forEach((d, i) => { if (i && l[i - 1].land !== d.land && l[i - 1].night !== 'Heimflug') borders++; });
-  const text = JSON.stringify(l.map((d) => d.prog)); const high = /3\.976/.test(text) ? 'Acatenango, 3.976 m' : /2\.156/.test(text) ? 'Shin-Hotaka, 2.156 m' : null;
+  const text = JSON.stringify(l.map((d) => d.prog)); const high = RES.high && RES.high.re.test(text) ? RES.high : null;
   const fav = l.filter((d) => (S.favs[d.id] || {}).on).slice(0, 3);
   const spent = live(S.expenses).reduce((a, x) => a + eurOf(x), 0);
   return { days: l.length, countries: new Set(l.filter((d) => !d.stop).map((d) => d.land).filter(Boolean)).size, sites: sites.size, cenotes: cen.size, nights: nights.size, borders, high, fav, spent };
@@ -3843,11 +3860,12 @@ Object.assign(EN_TITLE, { a01: 'Departure from Vienna', a02: 'Shenzhen to Shangh
   a07: 'Snow monkeys & Okuhida', a08: 'Alps cable car & Takayama', a09: 'Shirakawa-go & Christmas Eve', a10: 'Kanazawa to Kyoto', a11: 'Kyoto', a12: 'Kyoto & Osaka',
   a13: 'Nara & off to Seoul', a14: 'Seoul', a15: 'Off to Harbin', a16: "New Year's Eve in Harbin", a17: 'Harbin & the night train', a18: 'Imperial Beijing',
   a19: 'Great Wall at Jinshanling', a20: 'Datong day trip', a21: 'Off to Cebu', a22: 'Bohol', a23: 'Island hopping', a24: 'Siquijor', a25: 'Siquijor to Moalboal',
-  a26: 'Sardines & back to Cebu', a27: 'Off to Shanghai', a28: 'Shenzhen by day and night', a29: 'Home to Vienna' });
+  a26: 'Sardines & back to Cebu', a27: 'Off to Shanghai', a28: 'Shenzhen by day and night', a29: 'Home to Vienna',
+  g01: 'Arrival in Sofia', g02: 'Stob, Rila & Plovdiv', g03: 'Prohodna Cave', g04: 'Belogradchik & back to Sofia', g05: 'Flying home' });
 const RL = {
-  de: { loc: 'de-DE', done: 'UNSERE REISE', on: 'UNTERWEGS', road: 'auf der Straße', flown: 'geflogen', days: 'Tage', countries: 'Länder', sites: IS_MAYA ? 'Maya-Stätten' : 'Tempel & Paläste', cenotes: IS_MAYA ? 'Cenoten' : 'Onsen-Orte', high: 'höchster Punkt', nights: 'Übernachtungsorte', spent: 'ausgegeben', fav: 'LIEBLINGSMOMENTE', foot: 'Geplant mit Meridian', tag: () => T.tagline,
+  de: { loc: 'de-DE', done: 'UNSERE REISE', on: 'UNTERWEGS', road: 'auf der Straße', flown: 'geflogen', days: 'Tage', countries: 'Länder', sites: RES.siteL.de, cenotes: RES.cenL.de, high: 'höchster Punkt', nights: 'Übernachtungsorte', spent: 'ausgegeben', fav: 'LIEBLINGSMOMENTE', foot: 'Geplant mit Meridian', tag: () => T.tagline,
     dates: (a, z) => `${a.getDate()}.${a.getMonth() + 1}.${a.getFullYear()} bis ${z.getDate()}.${z.getMonth() + 1}.${z.getFullYear()}`, title: (d) => d.title.replace(/^→\s*/, '') },
-  en: { loc: 'en-US', done: 'OUR TRIP', on: 'ON THE ROAD', road: 'on the road', flown: 'flown', days: 'days', countries: 'countries', sites: IS_MAYA ? 'Maya sites' : 'temples & palaces', cenotes: IS_MAYA ? 'cenotes' : 'onsen towns', high: 'highest point', nights: 'places stayed', spent: 'spent', fav: 'FAVORITE MOMENTS', foot: 'Planned with Meridian', tag: () => T.id === 'mundo-maya' ? 'From Yucatán to Copán' : (T.taglineEn || T.tagline),
+  en: { loc: 'en-US', done: 'OUR TRIP', on: 'ON THE ROAD', road: 'on the road', flown: 'flown', days: 'days', countries: 'countries', sites: RES.siteL.en, cenotes: RES.cenL.en, high: 'highest point', nights: 'places stayed', spent: 'spent', fav: 'FAVORITE MOMENTS', foot: 'Planned with Meridian', tag: () => RES.tagEn || T.taglineEn || T.tagline,
     dates: (a, z) => `${a.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${a.getFullYear()} – ${z.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${z.getFullYear()}`,
     title: (d) => (!(S.plan && S.plan.days.find((x) => x.id === d.id && x.title !== (BASE.find((b) => b.id === d.id) || {}).title)) && EN_TITLE[d.id]) || d.title.replace(/^→\s*/, '') } };
 const resLang = () => (S.settings.resLang === 'en' ? 'en' : 'de');
@@ -3858,7 +3876,7 @@ function drawSummary(fmt, withMoney, lg) {
   const ti = todayIdx(), done = ti >= days().length - 1, km = kmTotals(ti >= 0 ? ti : days().length - 1), st = tripStats();
   if (RES_BG) { const im = RES_BG, sc = Math.max(W / im.width, H / im.height); x.drawImage(im, (W - im.width * sc) / 2, (H - im.height * sc) / 2, im.width * sc, im.height * sc);
     const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(8,30,28,.55)'); gr.addColorStop(.5, 'rgba(8,30,28,.72)'); gr.addColorStop(1, 'rgba(8,30,28,.9)'); x.fillStyle = gr; x.fillRect(0, 0, W, H); }
-  else { const gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0F6F6C'); gr.addColorStop(1, '#082E2C'); x.fillStyle = gr; x.fillRect(0, 0, W, H); }
+  else { const gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, RES.grad[0]); gr.addColorStop(1, RES.grad[1]); x.fillStyle = gr; x.fillRect(0, 0, W, H); }
   const serif = 'Georgia, "Times New Roman", serif', sans = '-apple-system, "Helvetica Neue", Arial, sans-serif', M = 90;
   const story = fmt === 'story'; let y = story ? 170 : 120;
   x.fillStyle = '#FBE3E8'; x.font = `600 34px ${sans}`; x.fillText(done ? Lx.done : Lx.on, M, y);
@@ -3877,12 +3895,12 @@ function drawSummary(fmt, withMoney, lg) {
   x.setLineDash([8, 8]); x.strokeStyle = 'rgba(255,255,255,.14)'; BORDERS.forEach((c) => { x.beginPath(); c.forEach((p, i) => { const [a, b] = PX(p); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.stroke(); }); x.setLineDash([]);
   const EC2 = { A: '#7FDCD2', B: '#9BE3B4', C: '#F2C46D', D: '#F29C7E', E: '#B9D3DC' }; const seq = l.filter((d) => d.ll && inRegion(d.ll));
   for (let i = 1; i < seq.length; i++) { const a = PX(seq[i - 1].ll), b = PX(seq[i].ll); if (seq[i - 1].night === seq[i].night) continue; const fly = /Flug/.test(seq[i].route || '');
-    x.strokeStyle = EC2[seq[i].L] || '#fff'; x.lineWidth = fly ? 3 : 7; x.lineCap = 'round'; x.setLineDash(fly ? [14, 12] : []); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+    x.strokeStyle = EC2[seq[i].L] || '#fff'; x.lineWidth = fly ? 3 : 7; x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash(fly ? [14, 12] : []); x.beginPath(); const rg = fly ? null : dayGeo(seq[i]); if (rg) rg.forEach((p, k) => { const q = PX(p); k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); else { x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); } x.stroke(); }
   x.setLineDash([]); const seen = new Set(); seq.forEach((d) => { if (seen.has(d.night)) return; seen.add(d.night); const [a, b] = PX(d.ll); x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); x.fillStyle = EC2[d.L] || '#fff'; x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill(); });
   // Zahlen
   y = mapTop + mapH + (story ? 70 : 40);
   const tiles = [[kmL(km.auto, lg), Lx.road], [kmL(km.flug, lg), Lx.flown], [String(st.days), Lx.days], [String(st.countries), Lx.countries], [String(st.sites), Lx.sites], [String(st.cenotes), Lx.cenotes]];
-  if (st.high && story) tiles.push([(3976).toLocaleString(Lx.loc) + ' m', Lx.high]); if (story) tiles.push([String(st.nights), Lx.nights]);
+  if (st.high && story) tiles.push([(st.high.m).toLocaleString(Lx.loc) + ' m', Lx.high]); if (story) tiles.push([String(st.nights), Lx.nights]);
   if (withMoney && st.spent) tiles.push(['€' + Math.round(st.spent).toLocaleString(Lx.loc), Lx.spent]);
   const cols = 2, tw = (W - 2 * M - 40) / cols, th = story ? 130 : 122;
   tiles.forEach(([n, lb], i) => { const cx = M + (i % cols) * (tw + 40), cy = y + Math.floor(i / cols) * th;
@@ -3892,13 +3910,11 @@ function drawSummary(fmt, withMoney, lg) {
     x.fillStyle = '#FFFFFF'; x.font = `400 38px ${serif}`; st.fav.slice(0, favN).forEach((d, i) => { const t = `★  ${Lx.title(d)}`; x.fillText(t.length > 40 ? t.slice(0, 39) + '…' : t, M, fy + 56 + i * 52); }); }
   return cv;
 }
-function captionText(lg) { lg = lg || resLang(); const st = tripStats(), ti = todayIdx(), km = kmTotals(ti >= 0 ? ti : days().length - 1), Lx = RL[lg], favs = st.fav.map((d) => Lx.title(d));
-  if (lg === 'en') return `${st.days} days, ${st.countries} countries, ${kmL(km.auto, 'en')} on the road 🌴 ${T.name} — ${Lx.tag().toLowerCase().startsWith('from') ? Lx.tag().charAt(0).toLowerCase() + Lx.tag().slice(1) : Lx.tag()}.\n` +
-    `${st.sites} Maya sites, ${st.cenotes} cenotes${st.high ? ' and sunrise on Acatenango at ' + (3976).toLocaleString('en-US') + ' m 🌋' : ''}.` + (favs.length ? `\nFavorite moments: ${favs.join(', ')}.` : '') +
-    `\n\n#mundomaya #roadtrip #mexico #yucatan #belize #guatemala #elsalvador #honduras #mayaruins #cenote #travelcouple #centralamerica`;
-  return `${st.days} Tage, ${st.countries} Länder, ${kmL(km.auto, 'de')} auf der Straße 🌴 ${T.name} — ${T.tagline}.\n` +
-    `${st.sites} Maya-Stätten, ${st.cenotes} Cenoten${st.high ? ' und Sonnenaufgang auf dem Acatenango auf 3.976 m 🌋' : ''}.` + (favs.length ? `\nLieblingsmomente: ${favs.join(', ')}.` : '') +
-    `\n\n#mundomaya #roadtrip #mexico #yucatan #belize #guatemala #elsalvador #honduras #mayaruins #cenote #reisen #travelcouple`; }
+function captionText(lg) { lg = lg || resLang(); const st = tripStats(), ti = todayIdx(), km = kmTotals(ti >= 0 ? ti : days().length - 1), Lx = RL[lg], favs = st.fav.map((d) => Lx.title(d)), en = lg === 'en', nm = en ? (RES.nameEn || T.name) : T.name;
+  const head = en ? `${st.days} days${st.countries > 1 ? `, ${st.countries} countries` : ''}, ${kmL(km.auto, 'en')} on the road ${RES.emo} ${nm} — ${Lx.tag()}.` : `${st.days} Tage${st.countries > 1 ? `, ${st.countries} Länder` : ''}, ${kmL(km.auto, 'de')} auf der Straße ${RES.emo} ${nm} — ${T.tagline}.`;
+  const cnt = [st.sites ? `${st.sites} ${en ? RES.siteL.en : RES.siteL.de}` : '', st.cenotes ? `${st.cenotes} ${en ? RES.cenL.en : RES.cenL.de}` : ''].filter(Boolean).join(', ');
+  const mid = (RES.intro ? '\n' + RES.intro[lg] : '') + (cnt || st.high ? `\n${cnt}${st.high ? (cnt ? (en ? ' and ' : ' und ') : '') + st.high[lg] : ''}.` : '');
+  return head + mid + (favs.length ? `\n${en ? 'Favorite moments' : 'Lieblingsmomente'}: ${favs.join(', ')}.` : '') + `\n\n${RES.tags[lg]}`; }
 /* ================= Automatischer Abgleich über JSONBin ================= */
 const JB = 'https://api.jsonbin.io/v3/b';
 const JB_BIN_DEFAULT = T.id === 'mundo-maya' ? '6adc8ffeffd5d16053881138' : (T.id === 'asien-winter' || T.id === 'bulgarien') ? '6aec4b97ac6210605a6e8277' : '';
