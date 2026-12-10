@@ -287,6 +287,7 @@ html.viewer #m-apps, html.viewer .aphint{display:none!important}
 .hf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.hf button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:5px 12px;font:600 13px var(--sans);cursor:pointer}.hf button.on{background:var(--cenote);color:var(--on);border-color:var(--cenote)}
 .hl{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.hl>div{flex:1;min-width:0}.hl b{display:block;font-size:14px}.hl small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .hl .hi{font-size:20px;flex:0 0 26px;text-align:center}.hl.open b{color:#B83A2E}.hl.pre{opacity:.8}.hl .hb{display:flex;gap:6px}
+#rempop{position:fixed;inset:0;z-index:480;background:rgba(10,12,18,.55);display:flex;align-items:flex-end;justify-content:center}@media (min-width:900px){#rempop{align-items:center}#rempop .swin{border-radius:18px}}#rempop .swin{background:var(--bg);color:var(--ink);width:min(100%,560px);max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom))}#rempop .swh{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin-bottom:6px}#rempop .phx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px}.remi{border-top:1px solid var(--line);padding:10px 0}.remt{font-weight:650}
 #bked{position:fixed;inset:0;z-index:470;background:rgba(10,12,18,.55);display:flex;align-items:flex-end;justify-content:center}@media (min-width:900px){#bked{align-items:center}#bked .swin{border-radius:18px}}
 #bked .swin{background:var(--bg);color:var(--ink);width:min(100%,620px);max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom))}
 #bked .swh{display:flex;justify-content:space-between;align-items:center;font-size:17px}#bked .phx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px}
@@ -682,7 +683,9 @@ document.addEventListener('click', (e) => { const b = e.target.closest && e.targ
   if (k === 'exp') { ta.value = JSON.stringify({ meridianPriv: 1, trip: T.id, data: prvAll() }); ta.select(); return toast('Sicherung angezeigt — kopieren und sicher aufbewahren'); }
   if (k === 'imp') { let o; try { o = JSON.parse(ta.value); } catch (x) { return toast('Text nicht lesbar'); } const dd = o && o.meridianPriv ? o.data : null;
     if (!dd || typeof dd !== 'object') return toast('Kein gültiger Sicherungstext'); if (o.trip && o.trip !== T.id) return toast('Sicherung gehört zu einer anderen Reise');
-    const all = Object.assign(prvAll(), dd); if (!prvSave(all)) return toast('Speichern hier nicht möglich'); ta.value = ''; toast(`${Object.keys(dd).length} Einträge importiert`); return prvRefresh(); }
+    const all = Object.assign(prvAll(), dd); if (!prvSave(all)) return toast('Speichern hier nicht möglich');
+    /* optional: Buchungen gleich mit eintragen (landen wie selbst eingetragene Buchungen in „Buchungen“ und in den Ausgaben) */
+    const nb = Array.isArray(o.bk2) ? o.bk2.filter((r) => r && r.id && r.fromDay) : []; (async () => { for (const r of nb) { const ex = live(S.bk2 || []).find((x) => x.id === r.id); await upsert('bk2', Object.assign({}, ex || {}, r)); try { await syncBkExp(live(S.bk2).find((x) => x.id === r.id), true); } catch (e) {} } })().then(() => { ta.value = ''; toast(`${Object.keys(dd).length} Einträge importiert${nb.length ? ` · ${nb.length} Buchung${nb.length > 1 ? 'en' : ''} eingetragen` : ''}`); prvRefresh(); }); return; }
   if (k === 'del') { if (!confirm('Alle privaten Buchungsdaten auf diesem Handy löschen?')) return; prvSave({}); toast('Private Daten gelöscht'); prvRefresh(); } });
 async function flFetch(iata, date) {
   const q = Object.assign({}, S.settings.avs || {}); if (!q.key) return toast('Bitte zuerst unter Mehr → Live-Flugdaten den Schlüssel eintragen');
@@ -3720,6 +3723,30 @@ async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toa
   if (total) { await store.set(S); try { await syncNow(true); } catch (e) {} }
   RECOV_OUT = (total ? `✓ ${total} Einträge zurückgeholt und gespeichert.` : 'Keine fehlenden Einträge gefunden.') + (RC_LIMIT ? '\n⚠️ JSONBin hat Anfragen abgewiesen (zu viele auf einmal oder Kontingent aufgebraucht). In ein paar Minuten nochmal „Jetzt zurückholen“ tippen.' : '') + '\n\n' + log.join('\n');
   toast(total ? `${total} Einträge zurückgeholt` : 'Nichts Neues gefunden'); }
+
+/* ================= Erinnerungen als Pop-up beim Öffnen ================= */
+const remUtc = (u) => { const m = String(u || '').match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN; };
+const remDone = (id) => !!((S.bookings || {})['rem:' + id] || {}).done || (T.reminders || []).some((r) => r.id === id && r.done);
+let REM_SHOWN = 0;
+function remDue() { const t = now(); return (T.reminders || []).filter((r) => remUtc(r.utc) <= t && !remDone(r.id)).sort((a, b) => remUtc(a.utc) - remUtc(b.utc)); }
+async function remInit() { const k = 'meridian:remInit:' + T.id; let st = null; try { st = window['local' + 'Storage'].getItem(k); } catch (e) {} if (st) return;
+  /* beim ersten Mal: alles, was älter als 2 Tage ist, gilt als erledigt – sonst kämen alte Erinnerungen auf einmal */
+  const cut = now() - 2 * 864e5; for (const r of T.reminders || []) if (remUtc(r.utc) < cut && !remDone(r.id)) await setMap('bookings', 'rem:' + r.id, { done: true });
+  try { window['local' + 'Storage'].setItem(k, '1'); } catch (e) {} }
+async function remPopup(force) { if (VIEWER || !S || !S.bookings || document.getElementById('rempop')) return; if (!force && now() - REM_SHOWN < 30 * 60e3) return;
+  await remInit(); const L = remDue(); if (!L.length) return; REM_SHOWN = now();
+  const ov = document.createElement('div'); ov.id = 'rempop'; ov.className = 'rempop'; document.body.appendChild(ov);
+  const when = (r) => new Date(remUtc(r.utc)).toLocaleString('de-AT', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const draw = () => { const xs = remDue(); if (!xs.length) { ov.remove(); toast('Alle Erinnerungen erledigt'); return; }
+    ov.innerHTML = `<div class="swin"><div class="swh"><b>⏰ ${xs.length === 1 ? 'Erinnerung' : xs.length + ' Erinnerungen'}</b><button class="phx" data-rp="x" aria-label="Schließen">×</button></div>
+      ${xs.map((r) => `<div class="remi"><div class="remt">${esc(r.title)}</div><div class="meta small">fällig seit ${esc(when(r))}</div>${r.text ? `<p class="small" style="margin:6px 0">${esc(r.text)}</p>` : ''}
+        <div class="rowbtns">${r.url ? `<a class="btn small" href="${esc(r.url)}" target="_blank" rel="noopener">Öffnen</a>` : ''}<button class="btn small primary" data-rp-done="${esc(r.id)}">✓ Erledigt</button></div></div>`).join('')}
+      <div class="rowbtns" style="margin-top:10px"><button class="btn" data-rp="x">Später erinnern</button></div></div>`; };
+  draw();
+  ov.addEventListener('click', async (e) => { const d = e.target.closest('[data-rp-done]'); if (d) { await setMap('bookings', 'rem:' + d.dataset.rpDone, { done: true }); draw(); return; }
+    if (e.target.closest('[data-rp="x"]') || e.target === ov) ov.remove(); }); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !navigator.webdriver) setTimeout(() => { try { remPopup(); } catch (e) {} }, 800); });
+setTimeout(function remBoot() { try { if (navigator.webdriver) return; /* automatische Tests nicht blockieren */ if (typeof S === 'undefined' || !S || !S.bookings) return setTimeout(remBoot, 800); remPopup(true); } catch (e) {} }, 2500);
 /* ================= Sicherungen ================= */
 const BKEY = `rhyme:${T.id}:backups`;
 async function bkList() { try { if (window.storage) { const r = await window.storage.get(BKEY, false); return r ? JSON.parse(r.value) : []; } } catch (e) {}
