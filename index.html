@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.10-0934';
+const APP_VERSION = '2026.12.10-0944';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -4021,7 +4021,12 @@ async function partsWrite(c) { const parts = c.parts || {}; if (!Object.keys(par
 async function partsRead(o, mine, c) { const P = o && o.parts && o.parts[T.id]; if (!P) return; const PS = (o.psig && o.psig[T.id]) || {}; c.partSeen = c.partSeen || {};
   c.parts = c.parts || {}; for (const [name, ids] of Object.entries(P)) { const loc = c.parts[name] || []; c.parts[name] = ids.length >= loc.length ? ids.slice() : loc; }
   if (!mine) return; for (const [name, ids] of Object.entries(P)) { if (!VIEWER && ids.length && ids.every((id) => PS[id] && (c.partSeen[id] === PS[id] || (c.partSig && c.partSig[id] === PS[id])))) continue;
-    let all = []; for (const id of ids) { const x = await jbGet(id); if (!x || !Array.isArray(x.items)) throw new Error(`Zusatzspeicher „${name}“ nicht lesbar`); if (x.trip && x.trip !== T.id) continue; all = all.concat(x.items); if (PS[id]) c.partSeen[id] = PS[id]; } mine[name] = all; } }
+    let all = [], gone = []; for (const id of ids) { let x = null, st = 0; try { const r = await fetch(`${JB}/${id}/latest`, { headers: jbHead({ 'X-Bin-Meta': 'false' }) }); st = r.status; if (r.ok) x = await r.json(); } catch (e) { st = 0; }
+      if (!x || !Array.isArray(x.items)) { if (st === 404 || st === 400 || st === 401 || st === 403 || (x && !Array.isArray(x.items))) { gone.push(id); continue; } throw new Error(`Zusatzspeicher „${PART_LBL[name] || name}“ (${id}) nicht lesbar${st ? ' – Fehler ' + st : ' – keine Antwort'}`); }
+      if (x.trip && x.trip !== T.id) continue; all = all.concat(x.items); if (PS[id]) c.partSeen[id] = PS[id]; }
+    /* gelöschter Zusatzspeicher: nicht den ganzen Abgleich blockieren – Verweis entfernen, lokale Daten bleiben und werden neu ausgelagert */
+    if (gone.length) { c.parts[name] = (c.parts[name] || []).filter((id) => !gone.includes(id)); if (!c.parts[name].length) delete c.parts[name]; c.partGone = [...new Set([...(c.partGone || []), ...gone])]; toast(`Zusatzspeicher „${PART_LBL[name] || name}“ fehlt bei JSONBin – lokale Daten bleiben, wird neu angelegt`); }
+    if (all.length || !gone.length) mine[name] = all; } }
 function cloudSplit(c) { const st = slimSt(payload().state), cp = c.parts = c.parts || {};
   const cand = PART_ORDER.filter((k) => !cp[k] && (st[k] || []).length).sort((a, b) => JSON.stringify(st[b]).length - JSON.stringify(st[a]).length);
   if (!cand.length) return null; cp[cand[0]] = []; return cand[0]; }
