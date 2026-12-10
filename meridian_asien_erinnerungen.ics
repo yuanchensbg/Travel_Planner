@@ -8,51 +8,8 @@ X-APPLE-CALENDAR-COLOR:#B83A2E
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:r01@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261210T090000Z
-DURATION:PT15M
-SUMMARY:⏰ Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen
-DESCRIPTION:Öffnungsdatum ist meist Mitte Dezember bekannt\; Silvester-Tic
- ket online kaufen.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:r00@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261209T170000Z
-DURATION:PT15M
-SUMMARY:⏰ Reise-Apps installieren und einrichten
-DESCRIPTION:In Meridian unter Mehr → Apps für die Reise: Alipay und WeCh
- at mit Karte verknüpfen\, Amap\, Trip.com\, Naver Map\, Papago\, Grab ins
- tallieren\, Google Übersetzer offline laden\, eSIM kaufen.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Reise-Apps installieren und einrichten
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:r07b@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261227T000000Z
-DURATION:PT15M
-SUMMARY:⏰ e-Arrival Card für Südkorea ausfüllen
-DESCRIPTION:Pflicht seit 2026\, kostenlos auf e-arrivalcard.go.kr — früh
- estens 3 Tage vor der Ankunft am 28.12. QR-Code speichern.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:e-Arrival Card für Südkorea ausfüllen
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:rJ0@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261105T080000Z
 DURATION:PT15M
 SUMMARY:⏰ Heiligabend und Weihnachten: Restaurants reservieren
@@ -67,7 +24,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rC1@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261105T090000Z
 DURATION:PT15M
 SUMMARY:⏰ Mietwagen buchen: Tokio (Ueno) → Kyoto\, 20.–25.12.
@@ -82,36 +39,8 @@ DESCRIPTION:Mietwagen buchen: Tokio (Ueno) → Kyoto\, 20.–25.12.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:rC2@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261219T120000Z
-DURATION:PT15M
-SUMMARY:⏰ Morgen Mietwagen abholen (8:00\, Bahnhof Ueno)
-DESCRIPTION:Mitnehmen: Führerschein\, Internationaler Führerschein\, Pass
- \, Kreditkarte. Beim Abholen Winterreifen und ETC-Karte prüfen.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Morgen Mietwagen abholen (8:00\, Bahnhof Ueno)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:rJ6@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261211T080000Z
-DURATION:PT15M
-SUMMARY:⏰ Essens-Hinweis nochmals an die Ryokans schicken
-DESCRIPTION:Text auf Japanisch und Englisch in Meridian unter Mehr → Japa
- n-Wissen → Essens-Karte.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Essens-Hinweis nochmals an die Ryokans schicken
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:rF0@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261206T080000Z
 DURATION:PT15M
 SUMMARY:⏰ Fuji-Ampel ist da: erste Empfehlung
@@ -125,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rF1@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261209T080000Z
 DURATION:PT15M
 SUMMARY:⏰ Fuji: erste Tendenz für 19.–21.12.
@@ -138,8 +67,143 @@ DESCRIPTION:Fuji: erste Tendenz für 19.–21.12.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:r00@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261209T170000Z
+DURATION:PT15M
+SUMMARY:⏰ Reise-Apps installieren und einrichten
+DESCRIPTION:In Meridian unter Mehr → Apps für die Reise: Alipay und WeCh
+ at mit Karte verknüpfen\, Amap\, Trip.com\, Naver Map\, Papago\, Grab ins
+ tallieren\, Google Übersetzer offline laden\, eSIM kaufen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Reise-Apps installieren und einrichten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r01@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261210T090000Z
+DURATION:PT15M
+SUMMARY:⏰ Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen
+DESCRIPTION:Öffnungsdatum ist meist Mitte Dezember bekannt\; Silvester-Tic
+ ket online kaufen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r04a@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261210T110000Z
+DURATION:PT15M
+SUMMARY:⏰ Schlafwagen Z18 auf Trip.com vorbestellen
+URL:https://www.trip.com
+DESCRIPTION:Verkauf öffnet am 18.12. – jetzt schon „Book in advance“
+ : Z18\, Fr 1.1.\, 21:19\, Soft Sleeper (软卧)\, Hard Sleeper als Ausweic
+ h zulassen\, beide Pässe.\nhttps://www.trip.com
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Schlafwagen Z18 auf Trip.com vorbestellen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rM1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261210T110500Z
+DURATION:PT15M
+SUMMARY:⏰ Schneeaffen-Webticket kaufen (21.12.)
+DESCRIPTION:2 Tickets à ¥880 für Mo 21.12. – gilt nur für den gebucht
+ en Tag. Plan B am 22.12. um 9:00 vor Ort für ¥1.000.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Schneeaffen-Webticket kaufen (21.12.)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rS1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261210T111000Z
+DURATION:PT15M
+SUMMARY:⏰ Shibuya Sky 19.12. zum Sonnenuntergang buchen
+URL:https://www.shibuya-scramble-square.com/sky/
+DESCRIPTION:Zeitfenster ca. 15:45 – die Sonnenuntergangs-Slots sind schne
+ ll weg.\nhttps://www.shibuya-scramble-square.com/sky/
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Shibuya Sky 19.12. zum Sonnenuntergang buchen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rJ0b@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261210T111500Z
+DURATION:PT15M
+SUMMARY:⏰ Restaurants Heiligabend & Weihnachten reservieren
+URL:https://www.tablecheck.com/en/shops/robin-kyoto/reserve
+DESCRIPTION:Kanazawa 24.12.\, 18:30 (keine Krabbe\, keine Innereien) · Pon
+ tochō Robin Kyoto 25.12.\, 19:30 (Fensterplatz).\nhttps://www.tablecheck.
+ com/en/shops/robin-kyoto/reserve
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Restaurants Heiligabend & Weihnachten reservieren
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rJ6@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261211T080000Z
+DURATION:PT15M
+SUMMARY:⏰ Essens-Hinweis nochmals an die Ryokans schicken
+DESCRIPTION:Text auf Japanisch und Englisch in Meridian unter Mehr → Japa
+ n-Wissen → Essens-Karte.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Essens-Hinweis nochmals an die Ryokans schicken
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rD1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261212T080000Z
+DURATION:PT15M
+SUMMARY:⏰ Peking/Datong vorbereiten: Yungang-Grotten\, Hängendes Kloster
+ \, Fahrer
+DESCRIPTION:Yungang + Hängendes Kloster (4.1.) nur online\, begrenzt · Fa
+ hrer Jinshanling (3.1.) und Datong (4.1.) über Hotel oder Agentur anfrage
+ n.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Peking/Datong vorbereiten: Yungang-Grotten\, Hängendes Kloster
+ \, Fahrer
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rP1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261212T081000Z
+DURATION:PT15M
+SUMMARY:⏰ Hotel Mactan: Kofferaufbewahrung schriftlich bestätigen lassen
+DESCRIPTION:Zwei große Koffer vom 6. bis 10.1. – Bestätigung per Mail e
+ inholen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Hotel Mactan: Kofferaufbewahrung schriftlich bestätigen lassen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:rF2@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261213T080000Z
 DURATION:PT15M
 SUMMARY:⏰ Fuji-Check: Entscheidung umplanen ja/nein
@@ -153,37 +217,8 @@ DESCRIPTION:Fuji-Check: Entscheidung umplanen ja/nein
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:rF3@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261219T080000Z
-DURATION:PT15M
-SUMMARY:⏰ Fuji morgen: früh zur Chureito-Pagode?
-DESCRIPTION:Neue Prognosen sind da (16 Uhr). Fuji-Ampel in Meridian und fuj
- i-san.info prüfen — bei klarem Morgen am 21. das Hauptprogramm dorthin 
- legen.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Fuji morgen: früh zur Chureito-Pagode?
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:rF4@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261220T090000Z
-DURATION:PT15M
-SUMMARY:⏰ Fuji-Sonnenaufgang morgen 6:45?
-DESCRIPTION:Fuji-Ampel für den Morgen des 21. prüfen und bei guter Aussic
- ht den Wecker stellen.
-BEGIN:VALARM
-TRIGGER:PT0M
-ACTION:DISPLAY
-DESCRIPTION:Fuji-Sonnenaufgang morgen 6:45?
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:r02@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261213T170000Z
 DURATION:PT15M
 SUMMARY:⏰ Visit Japan Web ausfüllen
@@ -196,8 +231,24 @@ DESCRIPTION:Visit Japan Web ausfüllen
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:rJF1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261215T010000Z
+DURATION:PT15M
+SUMMARY:⏰ JAF: Druck-Nummer für Yaras Übersetzung da?
+URL:https://translation.jaf.or.jp/
+DESCRIPTION:Auf der JAF-My-Page nachsehen. Nummer gilt 1 Woche – falls si
+ e vor dem 18.12. abläuft\, dort neu erzeugen.\nhttps://translation.jaf.or
+ .jp/
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:JAF: Druck-Nummer für Yaras Übersetzung da?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:r03@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261215T071500Z
 DURATION:PT15M
 SUMMARY:⏰ Online-Check-in Turkish: Wien → Shanghai
@@ -213,22 +264,22 @@ DESCRIPTION:Online-Check-in Turkish: Wien → Shanghai
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:r04@meridian-asien
-DTSTAMP:20261210T091005Z
-DTSTART:20261217T010000Z
+UID:rB1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261212T080000Z
 DURATION:PT15M
-SUMMARY:⏰ Schlafwagen Z18 Harbin → Peking buchen
-DESCRIPTION:Verkaufsstart 15 Tage vorher — Soft Sleeper für Fr 1.1.\, 21
- :19\, sofort über Trip.com oder 12306 buchen.
+SUMMARY:⏰ Bohol: Mietwagen bestätigen\, Unterkünfte Anda & Loboc buchen
+DESCRIPTION:MK Car Rental (Vios\, ₱3.400) schriftlich bestätigen lassen 
+ · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen.
 BEGIN:VALARM
 TRIGGER:PT0M
 ACTION:DISPLAY
-DESCRIPTION:Schlafwagen Z18 Harbin → Peking buchen
+DESCRIPTION:Bohol: Mietwagen bestätigen\, Unterkünfte Anda & Loboc buchen
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r05@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261217T070000Z
 DURATION:PT15M
 SUMMARY:⏰ Check-in Spring Airlines: Shanghai → Tokio
@@ -244,8 +295,94 @@ DESCRIPTION:Check-in Spring Airlines: Shanghai → Tokio
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:r04@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261218T000000Z
+DURATION:PT15M
+SUMMARY:⏰ Schlafwagen Z18: Hat die Vorbestellung geklappt?
+URL:https://www.trip.com
+DESCRIPTION:Heute öffnet der Verkauf für den 1.1. Bei Trip.com prüfen\, 
+ ob die Tickets ausgestellt sind – sonst sofort Alternative buchen (Schne
+ llzug Harbin West → Peking oder Flug).\nhttps://www.trip.com
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Schlafwagen Z18: Hat die Vorbestellung geklappt?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rJF2@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261218T110000Z
+DURATION:PT15M
+SUMMARY:⏰ JAF-Übersetzung im Konbini drucken
+DESCRIPTION:7-Eleven/FamilyMart/Lawson → Netprint → Nummer eingeben\, 
+ ¥20 pro Seite. Nur einmal druckbar – vor dem Bezahlen prüfen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:JAF-Übersetzung im Konbini drucken
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rF3@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261219T080000Z
+DURATION:PT15M
+SUMMARY:⏰ Fuji morgen: früh zur Chureito-Pagode?
+DESCRIPTION:Neue Prognosen sind da (16 Uhr). Fuji-Ampel in Meridian und fuj
+ i-san.info prüfen — bei klarem Morgen am 21. das Hauptprogramm dorthin 
+ legen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Fuji morgen: früh zur Chureito-Pagode?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rC2@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261219T120000Z
+DURATION:PT15M
+SUMMARY:⏰ Morgen Mietwagen abholen (8:00\, Bahnhof Ueno)
+DESCRIPTION:Mitnehmen: Führerschein\, Internationaler Führerschein\, Pass
+ \, Kreditkarte. Beim Abholen Winterreifen und ETC-Karte prüfen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Morgen Mietwagen abholen (8:00\, Bahnhof Ueno)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rF4@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261220T090000Z
+DURATION:PT15M
+SUMMARY:⏰ Fuji-Sonnenaufgang morgen 6:45?
+DESCRIPTION:Fuji-Ampel für den Morgen des 21. prüfen und bei guter Aussic
+ ht den Wecker stellen.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Fuji-Sonnenaufgang morgen 6:45?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rO2@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261224T020000Z
+DURATION:PT15M
+SUMMARY:⏰ Fahrer Ost-Bohol (Candijay & Anda) für 7.1. anfragen
+DESCRIPTION:Über das Hotel in Panglao\, ca. ₱3.500–4.500.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Fahrer Ost-Bohol (Candijay & Anda) für 7.1. anfragen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:r06@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261226T120000Z
 DURATION:PT15M
 SUMMARY:⏰ Verbotene Stadt buchen (heute 20:00 Pekinger Zeit)
@@ -258,8 +395,22 @@ DESCRIPTION:Verbotene Stadt buchen (heute 20:00 Pekinger Zeit)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:r07b@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261227T000000Z
+DURATION:PT15M
+SUMMARY:⏰ e-Arrival Card für Südkorea ausfüllen
+DESCRIPTION:Pflicht seit 2026\, kostenlos auf e-arrivalcard.go.kr — früh
+ estens 3 Tage vor der Ankunft am 28.12. QR-Code speichern.
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:e-Arrival Card für Südkorea ausfüllen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:r07@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261227T070000Z
 DURATION:PT15M
 SUMMARY:⏰ Check-in Peach: Osaka → Seoul
@@ -274,8 +425,24 @@ DESCRIPTION:Check-in Peach: Osaka → Seoul
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:rO1@meridian-asien
+DTSTAMP:20261210T221610Z
+DTSTART:20261228T020000Z
+DURATION:PT15M
+SUMMARY:⏰ Fähren Cebu – Bohol – Siquijor buchen (OceanJet)
+URL:https://www.oceanjet.net
+DESCRIPTION:6.1. Cebu → Tagbilaran\, Ankunft bis ca. 12:30 · 8.1. Tagbil
+ aran → Siquijor 15:20 · 10.1. Siquijor → Cebu (über Tagbilaran).\nht
+ tps://www.oceanjet.net
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Fähren Cebu – Bohol – Siquijor buchen (OceanJet)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:r08@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20261229T032000Z
 DURATION:PT15M
 SUMMARY:⏰ Online-Check-in Korean Air: Seoul → Harbin
@@ -292,7 +459,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r09@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20270103T010000Z
 DURATION:PT15M
 SUMMARY:⏰ eTravel Philippinen ausfüllen
@@ -306,7 +473,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r10@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20270104T020000Z
 DURATION:PT15M
 SUMMARY:⏰ Online-Check-in Cathay: Peking → Cebu
@@ -322,7 +489,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r11@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20270110T042500Z
 DURATION:PT15M
 SUMMARY:⏰ Online-Check-in Cathay: Cebu → Shanghai
@@ -338,7 +505,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:r12@meridian-asien
-DTSTAMP:20261210T091005Z
+DTSTAMP:20261210T221610Z
 DTSTART:20270111T031500Z
 DURATION:PT15M
 SUMMARY:⏰ Online-Check-in Hainan: Shanghai → Wien
