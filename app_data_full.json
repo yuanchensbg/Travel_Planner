@@ -2500,17 +2500,17 @@
      "L": "D",
      "title": "Silvester in Harbin",
      "sub": "Tiger, Schneeskulpturen und Feuerwerk über der Eiswelt",
-     "intro": "Silvester im Eis: vormittags die Amurtiger, nachmittags die riesigen Schneeskulpturen auf der Sonneninsel und dann die Eiswelt — Paläste aus Eisblöcken, die sich bei Einbruch der Dunkelheit in allen Farben beleuchten. Um Mitternacht Feuerwerk über den Eistürmen.",
+     "intro": "Silvester im Eis: vormittags gemütlich am gefrorenen Songhua und an der Sophienkathedrale, ab Mittag die Eiswelt mit Express-Pass — um 15 Uhr die Ice Show, danach Paläste aus Eisblöcken, die sich bei Einbruch der Dunkelheit in allen Farben beleuchten. Um Mitternacht Feuerwerk über den Eistürmen.",
      "prog": [
       {
        "id": "a16p0",
-       "time": "09:30",
-       "text": "Sibirischer Tigerpark",
-       "place": "东北虎林园 (Dōngběihǔ Línyuán)",
-       "desc": "Fahrt im Gitterbus durch die Gehege von Amurtigern.",
-       "cost": "~¥90",
-       "tip": "",
-       "dur": "2 h 30 Min"
+       "time": "10:00",
+       "text": "Stalinpark und Hochwasser-Denkmal am gefrorenen Songhua, Sophienkathedrale bei Tag",
+       "place": "斯大林公园 · 防洪纪念塔 (Fánghóng Jìniàntǎ)",
+       "desc": "Spaziergang am Flussufer mit Blick auf das Eis, dann die Kathedrale bei Tageslicht – innen ein kleines Architekturmuseum.",
+       "cost": "Kathedrale innen ~¥20",
+       "tip": "Am 30.12. habt ihr sie schon beleuchtet gesehen – bei Tag wirken Kuppeln und Ziegel ganz anders",
+       "dur": "2 h"
       },
       {
        "id": "a16p1",
@@ -2520,27 +2520,37 @@
        "desc": "",
        "cost": "",
        "tip": "",
-       "dur": "1 h 30 Min"
-      },
-      {
-       "id": "a16p2",
-       "time": "13:30",
-       "text": "Schneeskulpturen auf der Sonneninsel",
-       "place": "太阳岛雪博会 (Tàiyáng Dǎo)",
-       "desc": "Riesige Skulpturen aus Schnee, bis zu 30 m hoch.",
-       "cost": "~¥240",
-       "tip": "",
-       "dur": "2 h"
+       "dur": "1 h"
       },
       {
        "id": "a16p3",
-       "time": "15:30",
-       "text": "Eiswelt bei Tageslicht, dann beleuchtet",
+       "time": "13:00",
+       "text": "Eiswelt mit Express-Pass: Einlass, Frozen-Bereich, Riesenrad",
        "place": "冰雪大世界 (Bīngxuě Dàshìjiè)",
        "desc": "Paläste und Türme aus Eisblöcken, abends in allen Farben beleuchtet.",
-       "cost": "~¥328 (Silvester ggf. Sonderpreis)",
-       "tip": "Ticket vorab online, für die große Eisrutsche früh anstellen.",
-       "dur": ""
+       "cost": "gebucht (Express-Pass)",
+       "tip": "Einlass 10:00–21:30 mit Pass und Gesichtsscan · kein Wiedereinlass · große Rutsche mit Express erst ab 160 cm Körpergröße",
+       "dur": "1 h 30 Min"
+      },
+      {
+       "id": "a16p5",
+       "time": "15:00",
+       "text": "Harbin Ice Show (VIP-Plätze)",
+       "place": "冰雪大世界 哈冰秀 (Hā Bīng Xiù)",
+       "desc": "Eisakrobatik, Eiskunstlauf und Tanz – die Show „Begegnung mit Harbin“, ca. 40 Min.",
+       "cost": "im Express-Pass",
+       "tip": "Spätestens 14:30 am Show-Eingang – ab 15:15 kein Einlass mehr",
+       "dur": "45 Min"
+      },
+      {
+       "id": "a16p6",
+       "time": "16:00",
+       "text": "Dämmerung und Beleuchtung, Rutsche mit Express, Aufwärmen in den Wärmehallen",
+       "place": "冰雪大世界 (Bīngxuě Dàshìjiè)",
+       "desc": "",
+       "cost": "",
+       "tip": "Gegen 21 Uhr aufwärmen, dann rechtzeitig einen Platz mit Sicht aufs Feuerwerk suchen",
+       "dur": "8 h"
       },
       {
        "id": "a16p4",
@@ -2561,7 +2571,7 @@
      "route": "Harbin (DiDi)",
      "km": 40,
      "dur": "—",
-     "ent": "Tigerpark ~¥90 · Sonneninsel ~¥240 · Eiswelt ~¥328",
+     "ent": "Kathedrale innen ~¥20 · Eiswelt Express-Pass gebucht",
      "tip": "Zwischen den Programmpunkten in Cafés aufwärmen — länger als 1–2 Stunden am Stück draußen ist bei −25 °C anstrengend.",
      "must": [
       "Eiswelt bei Nacht",
@@ -2608,37 +2618,47 @@
      "L": "D",
      "title": "Neujahr in Harbin → Schlafwagen",
      "sub": "Eis-Karneval auf dem Fluss, nachts nach Peking",
-     "intro": "Neujahr langsam angehen: ausschlafen, dann auf den gefrorenen Songhua-Fluss mit Schlitten und Eisrutschen. Abends steigt ihr in den Schlafwagen — und wacht morgen in Peking auf.",
+     "intro": "Neujahr gemütlich: vormittags die riesigen Schneeskulpturen auf der Sonneninsel, dann auf den gefrorenen Songhua-Fluss mit Schlitten und Eisrutschen. Abends steigt ihr in den Schlafwagen — und wacht morgen in Peking auf.",
      "prog": [
       {
        "id": "a17p0",
-       "time": "10:00",
-       "text": "Ausschlafen, Frühstück",
+       "time": "09:30",
+       "text": "Frühstück",
        "place": "",
        "desc": "",
        "cost": "",
        "tip": "",
-       "dur": "1 h 30 Min"
+       "dur": "1 h"
+      },
+      {
+       "id": "a17p6",
+       "time": "10:30",
+       "text": "Schneeskulpturen auf der Sonneninsel",
+       "place": "太阳岛雪博会 (Tàiyáng Dǎo)",
+       "desc": "Riesige Skulpturen aus Schnee, bis zu 30 m hoch.",
+       "cost": "~¥240",
+       "tip": "",
+       "dur": "2 h"
       },
       {
        "id": "a17p1",
-       "time": "11:30",
+       "time": "13:30",
        "text": "Eis-Karneval auf dem Songhua-Fluss",
        "place": "松花江冰雪嘉年华 (Sōnghuā Jiāng Bīngxuě Jiāniánhuá)",
        "desc": "Schlitten, Eisrutschen und Hundeschlitten auf dem gefrorenen Fluss.",
        "cost": "Preis variiert",
        "tip": "",
-       "dur": "3 h 30 Min"
+       "dur": "2 h 30 Min"
       },
       {
        "id": "a17p2",
-       "time": "15:00",
+       "time": "16:00",
        "text": "Café, russische Bäckerei, Markt",
        "place": "",
        "desc": "",
        "cost": "",
        "tip": "",
-       "dur": "3 h"
+       "dur": "2 h"
       },
       {
        "id": "a17p3",
@@ -2679,7 +2699,7 @@
      "route": "Harbin → Peking (Nachtzug)",
      "km": 1250,
      "dur": "10 h 31",
-     "ent": "Eis-Karneval vor Ort",
+     "ent": "Sonneninsel ~¥240 · Eis-Karneval vor Ort",
      "tip": "Im Schlafwagen: Hausschuhe, Snacks und Wasser mitnehmen — heißes Wasser gibt es am Waggonende.",
      "must": [
       "Eis-Karneval auf dem Fluss",
@@ -3208,131 +3228,116 @@
      "date": "06.01.2027",
      "wd": "Mi",
      "L": "E",
-     "title": "Bohol",
-     "sub": "Chocolate Hills, Koboldmakis und Flussfahrt",
-     "intro": "Mit der Schnellfähre nach Bohol: Zuerst besucht ihr die winzigen Koboldmakis im Schutzgebiet, fahrt durch den schattigen Mahagoni-Wald macht einen kurzen Halt am Loboc-Fluss und steht dann über den Chocolate Hills, mehr als tausend gleichmäßigen Hügeln. Abends Sonnenuntergang am ruhigen Doljo Beach.",
+     "title": "Bohol: Südküste nach Anda",
+     "sub": "Mietwagen ab Tagbilaran, Doppelwasserfall in Dimiao, Calamay in Jagna und Abend am Strand von Anda",
+     "intro": "Mit der Fähre nach Bohol, dann im eigenen Auto an der ruhigen Südküste entlang: Baden am Doppelwasserfall von Dimiao, Calamay in Jagna probieren und abends ankommen am weißen Strand von Anda – fast ohne Touristen.",
      "prog": [
       {
-       "id": "a22p8",
-       "time": "05:15",
-       "text": "Grab von Mactan zu Pier 1 in Cebu City (ca. 30 Min)",
-       "place": "Cebu Pier 1",
-       "desc": "Früh morgens ist die Brücke frei.",
-       "cost": "~₱300–400",
-       "tip": "",
-       "dur": ""
-      },
-      {
        "id": "a22p0",
-       "time": "06:00",
-       "text": "Schnellfähre Cebu → Tagbilaran (ca. 2 h)",
+       "time": "08:30",
+       "text": "Grab von Mactan zu Pier 1 in Cebu City (ca. 30–45 Min)",
        "place": "Cebu Pier 1",
-       "desc": "Fähren fahren fast stündlich — wer ausschlafen will, nimmt die nächste.",
-       "cost": "~₱800–1.000 p.P.",
-       "tip": "30 Min vorher am Hafen sein.",
-       "dur": "2 h 30 Min"
+       "desc": "",
+       "cost": "",
+       "tip": "Fährzeit beim Buchen so wählen, dass ihr bis ca. 12:30 in Tagbilaran seid",
+       "dur": "45 Min"
       },
       {
        "id": "a22p1",
-       "time": "08:30",
-       "text": "Mit Fahrer los, zuerst zu den Koboldmakis",
-       "place": "Philippine Tarsier Sanctuary, Corella",
-       "desc": "Die winzigen Primaten im Schutzgebiet der Tarsier Foundation — leise sein, kein Blitz.",
-       "cost": "~₱150 p.P.",
-       "tip": "Dieses Schutzgebiet statt der Gehege an der Straße wählen.",
-       "dur": "1 h 10 Min"
-      },
-      {
-       "id": "a22p2",
-       "time": "09:40",
-       "text": "Kurzer Halt in Loboc: Brücke, Fluss und Kirche",
-       "place": "Loboc Church, Loboc",
-       "desc": "Zu Fuß über die Brücke mit Blick auf den grünen Fluss, dazu die Kirche San Pedro — eine der ältesten Bohols.",
-       "cost": "kostenlos",
-       "tip": "20–30 Min reichen. Die Floß-Restaurants seht ihr vom Ufer aus.",
-       "dur": "40 Min"
-      },
-      {
-       "id": "a22p3",
        "time": "10:20",
-       "text": "Mahagoni-Wald von Bilar",
-       "place": "Bilar Man-Made Forest",
-       "desc": "Dichte, schattige Allee aus Mahagonibäumen — kurzer Fotohalt.",
-       "cost": "kostenlos",
-       "tip": "",
-       "dur": "40 Min"
-      },
-      {
-       "id": "a22p4",
-       "time": "11:00",
-       "text": "Chocolate Hills",
-       "place": "Chocolate Hills Complex, Carmen",
-       "desc": "Über 1.200 kegelförmige Hügel, vom Aussichtspunkt nach rund 200 Stufen.",
-       "cost": "~₱100 p.P.",
-       "tip": "",
-       "dur": "1 h 45 Min"
-      },
-      {
-       "id": "a22p5",
-       "time": "12:45",
-       "text": "Mittagessen in einem einfachen Lokal unterwegs",
-       "place": "",
-       "desc": "",
-       "cost": "~₱300–500 für beide",
+       "text": "Schnellfähre Cebu → Tagbilaran (ca. 2 h)",
+       "place": "Cebu Pier 1",
+       "desc": "Genaue Abfahrt noch offen – Hauptsache Ankunft bis ca. 12:30.",
+       "cost": "",
        "tip": "",
        "dur": "2 h"
       },
       {
-       "id": "a22p6",
-       "time": "14:45",
-       "text": "Ankunft in Panglao, Check-in",
-       "place": "Panglao",
-       "desc": "",
-       "cost": "",
-       "tip": "",
-       "dur": "2 h 45 Min"
+       "id": "a22p2",
+       "time": "13:00",
+       "text": "Mietwagen am Hafen übernehmen",
+       "place": "Tagbilaran City Tourist Port",
+       "desc": "Toyota Vios von MK Car Rental (Bestätigung offen).",
+       "cost": "₱3.400 für 3 Tage",
+       "tip": "Auto rundum fotografieren und filmen: Kratzer, Reifen, Innenraum, Tank",
+       "dur": "20 Min"
       },
       {
-       "id": "a22p7",
-       "time": "17:30",
-       "text": "Sonnenuntergang am Doljo Beach",
-       "place": "Doljo Beach, Panglao",
-       "desc": "Ruhiger Strand mit Blick nach Westen — viel weniger los als am Alona Beach.",
+       "id": "a22p3",
+       "time": "14:20",
+       "text": "Dimiao Twin Falls: Baden im Doppelwasserfall",
+       "place": "Dimiao Twin Falls, Dimiao, Bohol",
+       "desc": "Zwei Wasserfälle stürzen nebeneinander über Stufen in ruhige Becken – wenig besucht.",
+       "cost": "kleiner Eintritt",
+       "tip": "Abstecher ins Hinterland, ca. 30 Min pro Richtung; Schwimmsachen griffbereit",
+       "dur": "55 Min"
+      },
+      {
+       "id": "a22p4",
+       "time": "16:15",
+       "text": "Jagna: Calamay probieren",
+       "place": "Jagna, Bohol",
+       "desc": "Süße Spezialität aus Klebreis, Kokosmilch und Zucker – Jagna ist dafür berühmt.",
+       "cost": "~₱100",
+       "tip": "",
+       "dur": "15 Min"
+      },
+      {
+       "id": "a22p5",
+       "time": "17:15",
+       "text": "Anda: Check-in, Abend am Quinale Beach",
+       "place": "Quinale Beach, Anda, Bohol",
+       "desc": "Weißer Sand, kaum Menschen. Anda liegt an der Ostküste – morgen früh Sonnenaufgang über dem Meer.",
+       "cost": "",
+       "tip": "",
+       "dur": ""
+      },
+      {
+       "id": "a22p6",
+       "time": "19:00",
+       "text": "Abendessen in Anda",
+       "place": "Anda, Bohol",
+       "desc": "",
        "cost": "",
        "tip": "",
        "dur": ""
       }
      ],
-     "night": "Panglao",
+     "night": "Anda",
      "ll": [
-      9.552,
-      123.772
+      9.744,
+      124.576
      ],
-     "route": "Cebu → Bohol (Fähre) · Rundfahrt mit Fahrer",
-     "km": 150,
-     "dur": "~2 h Fähre + Rundfahrt",
-     "ent": "Chocolate Hills ~₱100 · Tarsier ~₱150",
-     "tip": "Fahrer für die Rundfahrt vorab über das Hotel buchen (~₱3.000 für beide).",
+     "route": "Cebu → Tagbilaran (Fähre) · Südküste → Anda (Mietwagen)",
+     "km": 100,
+     "dur": "~2 h Fähre + ~3 h Fahrt",
+     "ent": "Twin Falls kleiner Eintritt · Bargeld mitnehmen",
+     "tip": "Sonnenuntergang ca. 17:35 – vor Einbruch der Dunkelheit in Anda sein. Ist das Auto erst nach 13:30 übergeben: Kinahugan Falls (fast am Weg) statt Twin Falls.",
      "must": [
-      "Koboldmakis",
-      "Mahagoni-Wald",
-      "Chocolate Hills"
+      "Dimiao Twin Falls",
+      "Calamay in Jagna",
+      "Abend am Quinale Beach"
      ],
      "food": [
-      "Kinilaw & Calamay",
-      "Philippinischer Ceviche und Bohols süße Kokos-Spezialität."
+      "Calamay als Snack in Jagna",
+      "Abendessen im Strandresort in Anda – frischer Fisch"
      ],
      "land": "Philippinen",
      "alts": [
       [
-       "Hängebrücke Sevilla",
-       "~₱50",
-       "Bambus-Hängebrücke über den Fluss."
+       "Kinahugan Falls (Jagna)",
+       "Spende",
+       "Drei Kaskaden mit großem Badebecken, fast an der Route – Plan B, wenn es zeitlich knapp wird."
       ],
       [
-       "Man-made Forest",
-       "gratis",
-       "Mahagoni-Wald an der Straße zu den Chocolate Hills."
+       "Badiang Spring (Valencia)",
+       "klein",
+       "Natürliche Quelle mit Badebecken direkt an der Küstenstraße – kurze Abkühlung."
+      ],
+      [
+       "Kirche Baclayon",
+       "Museum ~₱50",
+       "Eine der ältesten Steinkirchen der Philippinen (1727), direkt am Weg."
       ]
      ],
      "legs": [
@@ -3348,30 +3353,19 @@
       {
        "art": "Auto",
        "von": "Tagbilaran",
-       "nach": "Koboldmakis – Chocolate Hills – Panglao",
+       "nach": "Dimiao – Jagna – Anda",
        "o": "9.6460,123.8530",
-       "d": "9.5520,123.7720",
-       "dauer": "Rundfahrt",
+       "d": "9.7440,124.5760",
+       "dauer": "~3 h",
        "nav": true,
        "wp": [
-        "Chocolate Hills Complex"
+        "Dimiao Twin Falls",
+        "Jagna"
        ]
       }
      ],
      "best": [],
-     "opt": [
-      {
-       "n": "Glühwürmchen-Kajak am Abatan-Fluss",
-       "ll": "9.7232,123.9147",
-       "why": "Abends paddelt ihr durch Mangroven, in denen tausende Glühwürmchen in den Bäumen leuchten — sehr stimmungsvoll.",
-       "detour": "ca. 30 Min ab Panglao",
-       "dur": "ca. 1,5 h",
-       "cost": "ca. ₱1.000–1.500 p.P.",
-       "time": "18:00",
-       "place": "Abatan River, Cortes, Bohol",
-       "note": "Nur bei klarem Wetter und ohne Vollmond am schönsten; vorab über das Hotel buchen."
-      }
-     ],
+     "opt": [],
      "oepnv": []
     },
     {
@@ -3380,177 +3374,164 @@
      "date": "07.01.2027",
      "wd": "Do",
      "L": "E",
-     "title": "Ost-Bohol: Reisterrassen & Wasserfall",
-     "sub": "Grüne Reisterrassen von Cadapdapan, der höchste Wasserfall Bohols und ein ruhiger Strand in Anda",
-     "intro": "Heute geht es mit Fahrer in den ruhigen Osten Bohols: zu den Reisterrassen von Cadapdapan, die sich wie eine grüne Schüssel ins Tal legen, und 400 Stufen hinunter zum Can-umantad, dem höchsten Wasserfall der Insel. Am Nachmittag wartet der weiße Strand von Anda, abends seid ihr zurück in Panglao.",
+     "title": "Reisterrassen, Wasserfall & Chocolate Hills",
+     "sub": "Morgens Strand in Anda, dann Cadapdapan, Can-umantad und die Chocolate Hills – abends am Loboc-Fluss",
+     "intro": "Der Morgen gehört dem Strand von Anda. Danach geht es durch das grüne Hinterland: zu den Reisterrassen von Cadapdapan, 400 Stufen hinunter zum Can-umantad, dem höchsten Wasserfall Bohols, und am Nachmittag zu den Chocolate Hills. Durch den Mahagoni-Wald erreicht ihr Loboc am Fluss.",
      "prog": [
       {
        "id": "a23p0",
-       "time": "07:00",
-       "text": "Abfahrt mit Fahrer nach Candijay (ca. 2,5 h)",
-       "place": "",
-       "desc": "Über die Küstenstraße im Süden Bohols.",
-       "cost": "Fahrer ~₱3.500–4.500 für beide",
+       "time": "06:30",
+       "text": "Sonnenaufgang über dem Meer (wer mag)",
+       "place": "Quinale Beach, Anda, Bohol",
+       "desc": "",
+       "cost": "",
        "tip": "",
-       "dur": ""
+       "dur": "30 Min"
       },
       {
        "id": "a23p1",
-       "time": "09:30",
-       "text": "Reisterrassen von Cadapdapan",
-       "place": "Cadapdapan Rice Terraces, Candijay, Bohol",
-       "desc": "Schüsselförmige Terrassen, bewässert vom Cadapdapan-Fluss. Der beste Blick von der Farm oben an der Treppe.",
-       "cost": "~₱20–30",
-       "tip": "Ein kurzer Spaziergang auf den Feldrainen lohnt sich — mit örtlichem Guide.",
-       "dur": ""
+       "time": "08:00",
+       "text": "Strand und Frühstück am Quinale Beach",
+       "place": "Quinale Beach, Anda, Bohol",
+       "desc": "Schwimmen, bevor andere kommen.",
+       "cost": "",
+       "tip": "",
+       "dur": "2 h"
       },
       {
        "id": "a23p2",
-       "time": "10:30",
-       "text": "Can-umantad-Wasserfall: 400 Stufen hinunter",
-       "place": "Can-Umantad Falls, Candijay, Bohol",
-       "desc": "Höchster Wasserfall Bohols, rund 18 m, mit Becken zum Baden.",
+       "time": "10:45",
+       "text": "Reisterrassen von Cadapdapan",
+       "place": "Cadapdapan Rice Terraces, Candijay, Bohol",
+       "desc": "Grüne Terrassen, die sich wie eine Schüssel ins Tal legen.",
        "cost": "~₱20",
-       "tip": "Badesachen und rutschfeste Sandalen mitnehmen.",
-       "dur": ""
+       "tip": "Im Jänner meist grün; Bargeld für die kleinen Eintritte",
+       "dur": "30 Min"
       },
       {
        "id": "a23p3",
-       "time": "12:30",
-       "text": "Mittag mit Blick auf die Terrassen",
-       "place": "Cadapdapan Rice Terraces, Candijay, Bohol",
-       "desc": "",
-       "cost": "~₱400–600 für beide",
+       "time": "11:15",
+       "text": "Can-umantad-Wasserfall: 400 Stufen hinunter",
+       "place": "Can-Umantad Falls, Candijay, Bohol",
+       "desc": "Der höchste Wasserfall Bohols, mit Badebecken.",
+       "cost": "~₱30",
        "tip": "",
-       "dur": ""
+       "dur": "1 h 30 Min"
       },
       {
        "id": "a23p4",
-       "time": "13:30",
-       "text": "Weiter nach Anda (ca. 30 Min), Höhlenpool Kabagnow",
-       "place": "Kabagnow Cave Pool, Anda, Bohol",
-       "desc": "Türkiser Süßwasserpool in einer Höhle.",
-       "cost": "~₱50",
+       "time": "12:45",
+       "text": "Mittag mit Blick auf die Terrassen",
+       "place": "Cadapdapan Rice Terraces, Candijay, Bohol",
+       "desc": "",
+       "cost": "",
        "tip": "",
-       "dur": ""
+       "dur": "1 h"
       },
       {
        "id": "a23p5",
        "time": "14:30",
-       "text": "Strand von Anda: weißer Sand, kaum Menschen",
-       "place": "Quinale Beach, Anda, Bohol",
-       "desc": "",
-       "cost": "gratis",
+       "text": "Chocolate Hills: Aussichtspunkt Carmen",
+       "place": "Chocolate Hills Complex, Carmen, Bohol",
+       "desc": "Über 1.200 kegelförmige Hügel im Nachmittagslicht.",
+       "cost": "~₱100",
        "tip": "",
-       "dur": ""
+       "dur": "1 h"
       },
       {
        "id": "a23p6",
        "time": "16:00",
-       "text": "Rückfahrt nach Panglao (ca. 2,5 h)",
-       "place": "Panglao",
+       "text": "Mahagoni-Wald von Bilar (Fotostopp)",
+       "place": "Bilar Man-Made Forest, Bilar, Bohol",
+       "desc": "Die Straße führt direkt durch den schattigen Wald.",
+       "cost": "gratis",
+       "tip": "",
+       "dur": "15 Min"
+      },
+      {
+       "id": "a23p7",
+       "time": "16:45",
+       "text": "Loboc: Check-in am Fluss",
+       "place": "Loboc, Bohol",
        "desc": "",
        "cost": "",
        "tip": "",
        "dur": ""
       },
       {
-       "id": "a23p7",
+       "id": "a23p8",
        "time": "19:00",
-       "text": "Abendessen in Panglao",
-       "place": "Panglao",
+       "text": "Abendessen am Fluss",
+       "place": "Loboc, Bohol",
        "desc": "",
        "cost": "",
        "tip": "",
        "dur": ""
       }
      ],
-     "night": "Panglao",
+     "night": "Loboc",
      "ll": [
-      9.809,
-      124.488
+      9.637,
+      124.031
      ],
-     "route": "Panglao → Candijay → Anda → Panglao (Fahrer)",
-     "km": 230,
-     "dur": "~5 h Fahrt",
-     "ent": "Reisterrassen & Wasserfall ~₱40–50 · Kabagnow ~₱50",
-     "tip": "Im Jänner sind die Reisfelder meist grün — einen festen Erntekalender gibt es nicht. Bargeld für die kleinen Eintritte mitnehmen.",
+     "route": "Anda → Candijay → Carmen → Bilar → Loboc (Mietwagen)",
+     "km": 120,
+     "dur": "~3 h Fahrt verteilt",
+     "ent": "Reisterrassen & Wasserfall ~₱40–50 · Chocolate Hills ~₱100",
+     "tip": "Spätestens 14:00 in Candijay losfahren, damit ihr vor Einbruch der Dunkelheit (ca. 17:35) in Loboc seid. Wird es knapp: Bilar auslassen.",
      "must": [
-      "Reisterrassen von Cadapdapan",
       "Can-umantad-Wasserfall",
-      "Strand von Anda"
+      "Reisterrassen von Cadapdapan",
+      "Chocolate Hills"
      ],
      "food": [
       "Mittag mit Blick auf die Terrassen",
-      "Einfaches Essen im Farm-Restaurant oben an der Treppe zum Wasserfall."
+      "Abendessen am Loboc-Fluss"
      ],
      "land": "Philippinen",
      "alts": [
       [
-       "Bootstour: Delfine & Balicasag",
-       "~₱2.500 für beide + Gebühren",
-       "Statt des Ausflugs: früh um 6 Uhr mit dem Boot zu Delfinen, Schildkröten bei Balicasag und zur Sandbank Virgin Island, danach Strand."
+       "Höhlenpool Kabagnow (Anda)",
+       "~₱50",
+       "Süßwasser-Höhlenpool zum Hineinspringen – statt Strand am Morgen."
       ],
       [
-       "Hinagdanan-Höhle",
+       "Canawa Cold Spring (Candijay)",
+       "klein",
+       "Quellpool zum Springen nahe Can-umantad; Zufahrt teils holprig."
+      ],
+      [
+       "Hängebrücke Sevilla",
        "~₱50",
-       "Höhle mit unterirdischem See auf Panglao — gut am Abend nach der Rückkehr."
+       "Bambus-Hängebrücke über den Fluss, kurz vor Loboc."
       ]
      ],
      "legs": [
       {
        "art": "Auto",
-       "von": "Panglao",
+       "von": "Anda",
        "nach": "Cadapdapan (Candijay)",
-       "o": "9.5500,123.8100",
+       "o": "9.7440,124.5760",
        "d": "9.8090,124.4880",
-       "dauer": "~2,5 h",
+       "dauer": "~40 Min",
        "nav": true
       },
       {
        "art": "Auto",
        "von": "Candijay",
-       "nach": "Anda",
+       "nach": "Chocolate Hills – Bilar – Loboc",
        "o": "9.8090,124.4880",
-       "d": "9.7440,124.5760",
-       "dauer": "~30 Min",
-       "nav": true
-      },
-      {
-       "art": "Auto",
-       "von": "Anda",
-       "nach": "Panglao",
-       "o": "9.7440,124.5760",
-       "d": "9.5500,123.8100",
-       "dauer": "~2,5 h",
-       "nav": true
+       "d": "9.6370,124.0310",
+       "dauer": "~2 h 15",
+       "nav": true,
+       "wp": [
+        "Chocolate Hills Complex",
+        "Bilar Man-Made Forest"
+       ]
       }
      ],
      "best": [],
-     "opt": [
-      {
-       "n": "Bootstour: Delfine & Balicasag",
-       "ll": "9.5200,123.6830",
-       "why": "Früh morgens Delfine, dann Schnorcheln mit Meeresschildkröten am Riff von Balicasag und die Sandbank Virgin Island.",
-       "detour": "ab Panglao",
-       "dur": "ca. 5 h (6–11 Uhr)",
-       "cost": "~₱2.500 für beide + Gebühren",
-       "time": "06:00",
-       "place": "Balicasag Island, Panglao",
-       "note": "Nur statt des Ausflugs nach Candijay — beides an einem Tag wird zu lang."
-      },
-      {
-       "n": "Hinagdanan-Höhle & Bohol Bee Farm",
-       "ll": "9.6261,123.8018",
-       "why": "Höhle mit unterirdischem See, danach Café mit Meerblick auf der Bienenfarm.",
-       "detour": "ca. 15 Min",
-       "dur": "ca. 2 h",
-       "cost": "Höhle ca. ₱75 p.P.",
-       "time": "17:30",
-       "place": "Hinagdanan Cave, Dauis, Bohol",
-       "note": "Falls ihr früher zurück seid."
-      }
-     ],
+     "opt": [],
      "oepnv": []
     },
     {
@@ -3559,88 +3540,88 @@
      "date": "08.01.2027",
      "wd": "Fr",
      "L": "E",
-     "title": "Siquijor: Ankommen & Strand",
-     "sub": "Mit der Fähre auf die „mystische\" Insel, Nachmittag am Meer und Sonnenuntergang am Paliton",
-     "intro": "Mit der Fähre geht es nach Siquijor, der ruhigsten Insel der Reise. Ihr kommt in Ruhe an, holt euch einen Roller und verbringt den Nachmittag am Strand — der Tag endet mit Sonnenuntergang am Paliton Beach.",
+     "title": "Loboc, Koboldmakis & Fähre nach Siquijor",
+     "sub": "Morgens auf dem Loboc-Fluss, Koboldmakis in Corella, Auto zurück und nachmittags mit der Fähre nach Siquijor",
+     "intro": "Ein ruhiger Morgen auf dem grünen Loboc-Fluss, dann die winzigen Koboldmakis im Schutzgebiet von Corella. Mittags gebt ihr das Auto am Hafen zurück und nehmt am Nachmittag die Fähre nach Siquijor.",
      "prog": [
       {
        "id": "a24p0",
-       "time": "06:15",
-       "text": "Abfahrt in Panglao zum Hafen Tagbilaran (ca. 30–40 Min)",
-       "place": "",
-       "desc": "",
-       "cost": "~₱500 Taxi",
+       "time": "07:30",
+       "text": "Kajak oder SUP auf dem Loboc-Fluss",
+       "place": "Loboc River, Loboc, Bohol",
+       "desc": "Morgens ist der Fluss ruhig und kühl – die Restaurant-Flussfahrten starten erst gegen Mittag.",
+       "cost": "~₱500 (geschätzt)",
        "tip": "",
-       "dur": ""
+       "dur": "1 h 30 Min"
       },
       {
        "id": "a24p1",
-       "time": "07:30",
-       "text": "OceanJet Tagbilaran → Siquijor (ca. 2 h)",
-       "place": "Tagbilaran Port",
-       "desc": "",
-       "cost": "~₱800–1.200 p.P.",
-       "tip": "Kurz vorher den Fahrplan prüfen — die Zeiten ändern sich gelegentlich.",
-       "dur": ""
-      },
-      {
-       "id": "a24p2",
-       "time": "09:45",
-       "text": "Transfer nach San Juan, Gepäck abgeben (ca. 25 Min)",
-       "place": "San Juan, Siquijor",
-       "desc": "",
-       "cost": "~₱400–500 Tricycle",
-       "tip": "",
-       "dur": ""
-      },
-      {
-       "id": "a24p3",
-       "time": "11:00",
-       "text": "Roller mieten",
-       "place": "San Juan, Siquijor",
-       "desc": "Meist über die Unterkunft — für beide Tage mieten.",
-       "cost": "~₱350–500 pro Tag",
-       "tip": "",
-       "dur": ""
-      },
-      {
-       "id": "a24p4",
-       "time": "12:00",
-       "text": "Mittag am Meer",
-       "place": "Solangon Beach, San Juan",
+       "time": "09:30",
+       "text": "Spaziergang am Fluss und Kirche von Loboc",
+       "place": "Loboc Church, Loboc, Bohol",
        "desc": "",
        "cost": "",
        "tip": "",
-       "dur": ""
+       "dur": "30 Min"
+      },
+      {
+       "id": "a24p2",
+       "time": "10:30",
+       "text": "Koboldmakis im Schutzgebiet Corella",
+       "place": "Philippine Tarsier Sanctuary, Corella, Bohol",
+       "desc": "Die winzigen Primaten der Tarsier Foundation – leise sein, kein Blitz.",
+       "cost": "~₱150 p.P.",
+       "tip": "Dieses Schutzgebiet statt der Gehege an der Straße bei Loboc wählen.",
+       "dur": "1 h"
+      },
+      {
+       "id": "a24p3",
+       "time": "11:45",
+       "text": "Mittag in Tagbilaran",
+       "place": "Tagbilaran, Bohol",
+       "desc": "",
+       "cost": "",
+       "tip": "",
+       "dur": "1 h"
+      },
+      {
+       "id": "a24p4",
+       "time": "13:00",
+       "text": "Mietwagen am Hafen zurückgeben",
+       "place": "Tagbilaran City Tourist Port",
+       "desc": "",
+       "cost": "",
+       "tip": "Vorher volltanken, Rückgabe-Fotos machen, Quittung geben lassen",
+       "dur": "20 Min"
       },
       {
        "id": "a24p5",
-       "time": "13:30",
-       "text": "Strand und Hängematte am Paliton oder Solangon Beach",
-       "place": "Paliton Beach, San Juan",
-       "desc": "Weißer Sand, Palmen, kaum Menschen — heute einfach ankommen.",
-       "cost": "gratis",
-       "tip": "",
-       "dur": ""
+       "time": "15:20",
+       "text": "OceanJet Tagbilaran → Siquijor (ca. 2 h)",
+       "place": "Tagbilaran City Tourist Port",
+       "desc": "",
+       "cost": "",
+       "tip": "Abfahrtszeit beim Buchen bestätigen",
+       "dur": "2 h"
       },
       {
        "id": "a24p6",
-       "time": "16:00",
-       "text": "Capilay-Quelle und Kirche von San Juan",
-       "place": "Capilay Spring Park, San Juan",
+       "time": "17:30",
+       "text": "Ankunft Siquijor, Transfer nach San Juan, Check-in",
+       "place": "San Juan, Siquijor",
        "desc": "",
-       "cost": "gratis",
+       "cost": "",
        "tip": "",
        "dur": ""
       },
       {
        "id": "a24p7",
-       "time": "17:30",
-       "text": "Sonnenuntergang am Paliton Beach",
-       "place": "Paliton Beach, San Juan",
+       "time": "19:00",
+       "text": "Abendessen am Meer",
+       "place": "San Juan, Siquijor",
        "desc": "",
        "cost": "",
-       "tip": "",
+       "tip": "Roller erst morgen früh über die Unterkunft mieten",
        "dur": ""
       }
      ],
@@ -3649,34 +3630,46 @@
       9.214,
       123.515
      ],
-     "route": "Tagbilaran → Siquijor (Fähre)",
-     "km": 15,
-     "dur": "~2 h Fähre",
-     "ent": "Capilay-Quelle gratis",
-     "tip": "Für den Roller den internationalen Führerschein mitnehmen. Die zweite Nacht kostenlos stornierbar buchen — falls ihr doch nach Moalboal wechselt.",
+     "route": "Loboc → Corella → Tagbilaran (Mietwagen) · Tagbilaran → Siquijor (Fähre)",
+     "km": 40,
+     "dur": "~1 h Fahrt + ~2 h Fähre",
+     "ent": "Tarsier ~₱150 · Kajak/SUP ~₱500 (geschätzt)",
+     "tip": "Fähre 15:20 vorher bestätigen. Auto mit vollem Tank zurückgeben, Quittung geben lassen.",
      "must": [
-      "Ankommen auf Siquijor",
-      "Strand in San Juan",
-      "Sonnenuntergang am Paliton"
+      "Loboc-Fluss am Morgen",
+      "Koboldmakis in Corella",
+      "Ankommen auf Siquijor"
      ],
      "food": [
-      "Adobo & frische Kokosnuss",
-      "Philippinischer Schmortopf und Kokoswasser direkt aus der Nuss."
+      "Mittag in Tagbilaran vor der Rückgabe",
+      "Abendessen am Meer in San Juan"
      ],
      "land": "Philippinen",
      "alts": [
       [
-       "Capilay-Quelle & Kirche San Juan",
-       "gratis",
-       "Klarer Quellpool mitten im Ort, daneben die alte Kirche."
+       "Loboc-Flussfahrt mit Mittagsbuffet",
+       "ca. 1 h",
+       "Schwimmendes Restaurant – startet meist erst gegen Mittag, dann wird es bis 13:00 knapp."
       ],
       [
-       "Heiler von San Antonio",
-       "Preis variiert",
-       "Kräuterkundige Heiler — Siquijors mystischer Ruf."
+       "Kirche Baclayon",
+       "Museum ~₱50",
+       "Alte Steinkirche (1727) auf dem Weg zum Hafen, wenn Zeit bleibt."
       ]
      ],
      "legs": [
+      {
+       "art": "Auto",
+       "von": "Loboc",
+       "nach": "Corella – Tagbilaran",
+       "o": "9.6370,124.0310",
+       "d": "9.6460,123.8530",
+       "dauer": "~1 h",
+       "nav": true,
+       "wp": [
+        "Philippine Tarsier Sanctuary"
+       ]
+      },
       {
        "art": "Fähre",
        "von": "Tagbilaran",
@@ -3704,7 +3697,7 @@
       {
        "id": "a25p0",
        "time": "08:00",
-       "text": "Frühstück, mit dem Roller los Richtung Osten",
+       "text": "Frühstück, Roller über die Unterkunft mieten, los Richtung Osten",
        "place": "",
        "desc": "",
        "cost": "",
@@ -4444,7 +4437,7 @@
      "prio": "15 Tage vorher",
      "what": "Schlafwagen Z18 Harbin → Peking (Soft Sleeper)",
      "when": "1.1., 21:19",
-     "note": "¥409,5 p.P. — ab ca. 17.12.",
+     "note": "¥409,5 p.P. — Verkauf ab 18.12., jetzt auf Trip.com vorbestellen",
      "day": "a17",
      "kind": "Zug"
     },
@@ -4459,10 +4452,10 @@
     },
     {
      "id": "b14",
-     "prio": "vorab",
-     "what": "Eiswelt Harbin (Silvester)",
-     "when": "31.12.",
-     "note": "~¥328, Sonderticket möglich",
+     "prio": "Gebucht ✓",
+     "what": "Eiswelt Harbin – Express-Pass (Silvester)",
+     "when": "31.12., Ice Show 15:00",
+     "note": "2× Express-Pass über Trip.com (Buchungsnummern privat) · € 272,12 für 2 · Einlass 10:00–21:30 · 14:30 am Show-Eingang · kostenlos stornierbar bis 30.12., 23:59 Ortszeit Harbin",
      "day": "a16",
      "kind": "Eintritt"
     },
@@ -4492,7 +4485,7 @@
      "prio": "vorab",
      "what": "Fähren Cebu → Bohol → Siquijor → Cebu",
      "when": "6.1. / 8.1. / 10.1.",
-     "note": "OceanJet online (oceanjet.net) · Siquijor → Cebu über Tagbilaran; Alternative: Fähre nach Dumaguete + Flug nach Cebu",
+     "note": "OceanJet online (oceanjet.net) · 6.1. Vormittagsfähre mit Ankunft bis ca. 12:30 · 8.1. 15:20 Tagbilaran → Siquijor · 10.1. Siquijor → Cebu über Tagbilaran",
      "day": [
       "a22",
       "a24",
@@ -4550,12 +4543,43 @@
     },
     {
      "id": "b29",
-     "prio": "1–2 Wochen vorher",
+     "prio": "entfällt",
      "what": "Fahrer für Ausflug Ost-Bohol (Candijay & Anda)",
      "when": "7.1.",
-     "note": "über das Hotel in Panglao, ~₱3.500–4.500 für beide",
+     "note": "Entfällt – ihr fahrt mit dem Mietwagen selbst.",
      "day": "a23",
      "kind": "Transfer"
+    },
+    {
+     "id": "b40",
+     "prio": "Sofort",
+     "what": "Mietwagen Bohol (MK Car Rental, Toyota Vios)",
+     "when": "6.1., 13:00 – 8.1., 13:00, Hafen Tagbilaran",
+     "note": "₱3.400 inkl. Wäsche · keine Kaution, kostenlos stornierbar · keine Versicherung für Mieter – vorsichtig fahren · Plan B: Bohol Car Rental (₱3.850)",
+     "day": [
+      "a22",
+      "a23",
+      "a24"
+     ],
+     "kind": "Mietwagen"
+    },
+    {
+     "id": "b41",
+     "prio": "Sofort",
+     "what": "Unterkunft Anda (6.1.)",
+     "when": "1 Nacht",
+     "note": "Strandresort am Quinale Beach oder in der Nähe",
+     "day": "a22",
+     "kind": "Unterkunft"
+    },
+    {
+     "id": "b42",
+     "prio": "Sofort",
+     "what": "Unterkunft Loboc (7.1.)",
+     "when": "1 Nacht",
+     "note": "Resort am Loboc-Fluss, gern mit Frühstück am Wasser",
+     "day": "a23",
+     "kind": "Unterkunft"
     }
    ],
    "prepaid": [
@@ -4696,30 +4720,6 @@
    ],
    "reminders": [
     {
-     "id": "r01",
-     "utc": "20261210T090000Z",
-     "title": "Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen",
-     "text": "Öffnungsdatum ist meist Mitte Dezember bekannt; Silvester-Ticket online kaufen.",
-     "code": "",
-     "url": ""
-    },
-    {
-     "id": "r00",
-     "utc": "20261209T170000Z",
-     "title": "Reise-Apps installieren und einrichten",
-     "text": "In Meridian unter Mehr → Apps für die Reise: Alipay und WeChat mit Karte verknüpfen, Amap, Trip.com, Naver Map, Papago, Grab installieren, Google Übersetzer offline laden, eSIM kaufen.",
-     "code": "",
-     "url": ""
-    },
-    {
-     "id": "r07b",
-     "utc": "20261227T000000Z",
-     "title": "e-Arrival Card für Südkorea ausfüllen",
-     "text": "Pflicht seit 2026, kostenlos auf e-arrivalcard.go.kr — frühestens 3 Tage vor der Ankunft am 28.12. QR-Code speichern.",
-     "code": "",
-     "url": ""
-    },
-    {
      "id": "rJ0",
      "utc": "20261105T080000Z",
      "title": "Heiligabend und Weihnachten: Restaurants reservieren",
@@ -4733,23 +4733,8 @@
      "title": "Mietwagen buchen: Tokio (Ueno) → Kyoto, 20.–25.12.",
      "text": "Einweg inklusive. Vollkasko des Verleihs (CDW, 免責補償) mitbuchen — ohne sie zahlt RentalCover nicht. Beide als Fahrer eintragen, Winterreifen (Studless) bestätigen lassen, ETC-Karte dazubuchen, Allrad wenn verfügbar. Über Weihnachten sind Autos knapp.",
      "code": "",
-     "url": ""
-    },
-    {
-     "id": "rC2",
-     "utc": "20261219T120000Z",
-     "title": "Morgen Mietwagen abholen (8:00, Bahnhof Ueno)",
-     "text": "Mitnehmen: Führerschein, Internationaler Führerschein, Pass, Kreditkarte. Beim Abholen Winterreifen und ETC-Karte prüfen.",
-     "code": "",
-     "url": ""
-    },
-    {
-     "id": "rJ6",
-     "utc": "20261211T080000Z",
-     "title": "Essens-Hinweis nochmals an die Ryokans schicken",
-     "text": "Text auf Japanisch und Englisch in Meridian unter Mehr → Japan-Wissen → Essens-Karte.",
-     "code": "",
-     "url": ""
+     "url": "",
+     "done": true
     },
     {
      "id": "rF0",
@@ -4768,26 +4753,83 @@
      "url": ""
     },
     {
+     "id": "r00",
+     "utc": "20261209T170000Z",
+     "title": "Reise-Apps installieren und einrichten",
+     "text": "In Meridian unter Mehr → Apps für die Reise: Alipay und WeChat mit Karte verknüpfen, Amap, Trip.com, Naver Map, Papago, Grab installieren, Google Übersetzer offline laden, eSIM kaufen.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "r01",
+     "utc": "20261210T090000Z",
+     "title": "Eiswelt Harbin: Öffnung & Silvester-Ticket prüfen",
+     "text": "Öffnungsdatum ist meist Mitte Dezember bekannt; Silvester-Ticket online kaufen.",
+     "code": "",
+     "url": "",
+     "done": true
+    },
+    {
+     "id": "r04a",
+     "code": "",
+     "url": "https://www.trip.com",
+     "utc": "20261210T110000Z",
+     "title": "Schlafwagen Z18 auf Trip.com vorbestellen",
+     "text": "Verkauf öffnet am 18.12. – jetzt schon „Book in advance“: Z18, Fr 1.1., 21:19, Soft Sleeper (软卧), Hard Sleeper als Ausweich zulassen, beide Pässe."
+    },
+    {
+     "id": "rM1",
+     "code": "",
+     "url": "",
+     "utc": "20261210T110500Z",
+     "title": "Schneeaffen-Webticket kaufen (21.12.)",
+     "text": "2 Tickets à ¥880 für Mo 21.12. – gilt nur für den gebuchten Tag. Plan B am 22.12. um 9:00 vor Ort für ¥1.000."
+    },
+    {
+     "id": "rS1",
+     "code": "",
+     "url": "https://www.shibuya-scramble-square.com/sky/",
+     "utc": "20261210T111000Z",
+     "title": "Shibuya Sky 19.12. zum Sonnenuntergang buchen",
+     "text": "Zeitfenster ca. 15:45 – die Sonnenuntergangs-Slots sind schnell weg."
+    },
+    {
+     "id": "rJ0b",
+     "code": "",
+     "url": "https://www.tablecheck.com/en/shops/robin-kyoto/reserve",
+     "utc": "20261210T111500Z",
+     "title": "Restaurants Heiligabend & Weihnachten reservieren",
+     "text": "Kanazawa 24.12., 18:30 (keine Krabbe, keine Innereien) · Pontochō Robin Kyoto 25.12., 19:30 (Fensterplatz)."
+    },
+    {
+     "id": "rJ6",
+     "utc": "20261211T080000Z",
+     "title": "Essens-Hinweis nochmals an die Ryokans schicken",
+     "text": "Text auf Japanisch und Englisch in Meridian unter Mehr → Japan-Wissen → Essens-Karte.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "rD1",
+     "code": "",
+     "url": "",
+     "utc": "20261212T080000Z",
+     "title": "Peking/Datong vorbereiten: Yungang-Grotten, Hängendes Kloster, Fahrer",
+     "text": "Yungang + Hängendes Kloster (4.1.) nur online, begrenzt · Fahrer Jinshanling (3.1.) und Datong (4.1.) über Hotel oder Agentur anfragen."
+    },
+    {
+     "id": "rP1",
+     "code": "",
+     "url": "",
+     "utc": "20261212T081000Z",
+     "title": "Hotel Mactan: Kofferaufbewahrung schriftlich bestätigen lassen",
+     "text": "Zwei große Koffer vom 6. bis 10.1. – Bestätigung per Mail einholen."
+    },
+    {
      "id": "rF2",
      "utc": "20261213T080000Z",
      "title": "Fuji-Check: Entscheidung umplanen ja/nein",
      "text": "Jetzt zählt fuji-san.info (7 Tage, Profi-Wetterdaten). Passt der 20.12.? Sonst Programm auf den Morgen des 21. legen. Stornofrist des Ryokans in Kawaguchiko prüfen.",
-     "code": "",
-     "url": ""
-    },
-    {
-     "id": "rF3",
-     "utc": "20261219T080000Z",
-     "title": "Fuji morgen: früh zur Chureito-Pagode?",
-     "text": "Neue Prognosen sind da (16 Uhr). Fuji-Ampel in Meridian und fuji-san.info prüfen — bei klarem Morgen am 21. das Hauptprogramm dorthin legen.",
-     "code": "",
-     "url": ""
-    },
-    {
-     "id": "rF4",
-     "utc": "20261220T090000Z",
-     "title": "Fuji-Sonnenaufgang morgen 6:45?",
-     "text": "Fuji-Ampel für den Morgen des 21. prüfen und bei guter Aussicht den Wecker stellen.",
      "code": "",
      "url": ""
     },
@@ -4800,6 +4842,14 @@
      "url": ""
     },
     {
+     "id": "rJF1",
+     "code": "",
+     "url": "https://translation.jaf.or.jp/",
+     "utc": "20261215T010000Z",
+     "title": "JAF: Druck-Nummer für Yaras Übersetzung da?",
+     "text": "Auf der JAF-My-Page nachsehen. Nummer gilt 1 Woche – falls sie vor dem 18.12. abläuft, dort neu erzeugen."
+    },
+    {
      "id": "r03",
      "utc": "20261215T071500Z",
      "title": "Online-Check-in Turkish: Wien → Shanghai",
@@ -4808,12 +4858,12 @@
      "url": "https://www.turkishairlines.com"
     },
     {
-     "id": "r04",
-     "utc": "20261217T010000Z",
-     "title": "Schlafwagen Z18 Harbin → Peking buchen",
-     "text": "Verkaufsstart 15 Tage vorher — Soft Sleeper für Fr 1.1., 21:19, sofort über Trip.com oder 12306 buchen.",
+     "id": "rB1",
      "code": "",
-     "url": ""
+     "url": "",
+     "utc": "20261212T080000Z",
+     "title": "Bohol: Mietwagen bestätigen, Unterkünfte Anda & Loboc buchen",
+     "text": "MK Car Rental (Vios, ₱3.400) schriftlich bestätigen lassen · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen."
     },
     {
      "id": "r05",
@@ -4824,10 +4874,67 @@
      "url": "https://en.ch.com"
     },
     {
+     "id": "r04",
+     "utc": "20261218T000000Z",
+     "title": "Schlafwagen Z18: Hat die Vorbestellung geklappt?",
+     "text": "Heute öffnet der Verkauf für den 1.1. Bei Trip.com prüfen, ob die Tickets ausgestellt sind – sonst sofort Alternative buchen (Schnellzug Harbin West → Peking oder Flug).",
+     "code": "",
+     "url": "https://www.trip.com"
+    },
+    {
+     "id": "rJF2",
+     "code": "",
+     "url": "",
+     "utc": "20261218T110000Z",
+     "title": "JAF-Übersetzung im Konbini drucken",
+     "text": "7-Eleven/FamilyMart/Lawson → Netprint → Nummer eingeben, ¥20 pro Seite. Nur einmal druckbar – vor dem Bezahlen prüfen."
+    },
+    {
+     "id": "rF3",
+     "utc": "20261219T080000Z",
+     "title": "Fuji morgen: früh zur Chureito-Pagode?",
+     "text": "Neue Prognosen sind da (16 Uhr). Fuji-Ampel in Meridian und fuji-san.info prüfen — bei klarem Morgen am 21. das Hauptprogramm dorthin legen.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "rC2",
+     "utc": "20261219T120000Z",
+     "title": "Morgen Mietwagen abholen (8:00, Bahnhof Ueno)",
+     "text": "Mitnehmen: Führerschein, Internationaler Führerschein, Pass, Kreditkarte. Beim Abholen Winterreifen und ETC-Karte prüfen.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "rF4",
+     "utc": "20261220T090000Z",
+     "title": "Fuji-Sonnenaufgang morgen 6:45?",
+     "text": "Fuji-Ampel für den Morgen des 21. prüfen und bei guter Aussicht den Wecker stellen.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "rO2",
+     "code": "",
+     "url": "",
+     "utc": "20261224T020000Z",
+     "title": "Fahrer Ost-Bohol (Candijay & Anda) für 7.1. anfragen",
+     "text": "Über das Hotel in Panglao, ca. ₱3.500–4.500.",
+     "done": true
+    },
+    {
      "id": "r06",
      "utc": "20261226T120000Z",
      "title": "Verbotene Stadt buchen (heute 20:00 Pekinger Zeit)",
      "text": "Tickets für Sa 2.1. werden genau 7 Tage vorher freigegeben — mit Pass buchen.",
+     "code": "",
+     "url": ""
+    },
+    {
+     "id": "r07b",
+     "utc": "20261227T000000Z",
+     "title": "e-Arrival Card für Südkorea ausfüllen",
+     "text": "Pflicht seit 2026, kostenlos auf e-arrivalcard.go.kr — frühestens 3 Tage vor der Ankunft am 28.12. QR-Code speichern.",
      "code": "",
      "url": ""
     },
@@ -4838,6 +4945,14 @@
      "text": "MM743, Abflug morgen 16:00 ab Kansai. International meist am Flughafen-Automaten. Live-Status: flightradar24.com/data/flights/mm743",
      "code": "(Code privat)",
      "url": "https://www.flypeach.com/en"
+    },
+    {
+     "id": "rO1",
+     "code": "",
+     "url": "https://www.oceanjet.net",
+     "utc": "20261228T020000Z",
+     "title": "Fähren Cebu – Bohol – Siquijor buchen (OceanJet)",
+     "text": "6.1. Cebu → Tagbilaran, Ankunft bis ca. 12:30 · 8.1. Tagbilaran → Siquijor 15:20 · 10.1. Siquijor → Cebu (über Tagbilaran)."
     },
     {
      "id": "r08",
@@ -5214,7 +5329,7 @@
     "Bohol": "薄荷岛",
     "Panglao": "邦劳岛",
     "Mit der Schnellfähre nach Bohol: Zuerst besucht ihr die winzigen Koboldmakis im Schutzgebiet, fahrt durch den schattigen Mahagoni-Wald macht einen kurzen Halt am Loboc-Fluss und steht dann über den Chocolate Hills, mehr als tausend gleichmäßigen Hügeln. Abends Sonnenuntergang am ruhigen Doljo Beach.": "坐快船去薄荷岛：先去保护区看小小的眼镜猴，穿过阴凉的桃花心木林，在洛博克河短暂停留，然后登高俯瞰巧克力山——一千多座形状一样的小山丘。傍晚在安静的Doljo海滩看日落。",
-    "Schnellfähre Cebu → Tagbilaran (ca. 2 h)": "坐快船从宿务到塔比拉兰（约2小时）",
+    "Schnellfähre Cebu → Tagbilaran (ca. 2 h)": "快速渡轮 宿务→塔比拉兰（约2小时）",
     "Mit Fahrer los, zuerst zu den Koboldmakis": "包车出发，先去看眼镜猴",
     "Kurzer Halt in Loboc: Brücke, Fluss und Kirche": "在洛博克短暂停留：桥、河和教堂",
     "Mahagoni-Wald von Bilar": "比拉尔的桃花心木林",
@@ -5240,7 +5355,7 @@
     "Siquijor": "锡基霍尔岛",
     "Mit der Fähre nach Siquijor, der „mystischen\" Insel. Mit dem Roller geht es zu den türkisen Cambugahay-Wasserfällen, zum uralten Balete-Baum und an die Klippen von Salagdoong — der Tag endet mit Sonnenuntergang am Paliton Beach.": "坐船去“神秘”的锡基霍尔岛。骑摩托车去碧绿的坎布加海瀑布、古老的榕树和萨拉格东的悬崖——最后在帕利顿海滩看日落。",
     "Abfahrt in Panglao zum Hafen Tagbilaran (ca. 30–40 Min)": "从邦劳岛出发去塔比拉兰港（约30–40分钟）",
-    "OceanJet Tagbilaran → Siquijor (ca. 2 h)": "乘OceanJet快船从塔比拉兰到锡基霍尔（约2小时）",
+    "OceanJet Tagbilaran → Siquijor (ca. 2 h)": "OceanJet 塔比拉兰→锡基霍尔（约2小时）",
     "Roller mieten": "租摩托车",
     "Salagdoong Beach mit Klippensprüngen": "萨拉格东海滩，悬崖跳水",
     "Mittag am Meer": "海边午餐",
@@ -5599,14 +5714,14 @@
     "Reisterrassen von Cadapdapan": "卡达普达潘梯田",
     "Can-umantad-Wasserfall": "坎乌曼塔德瀑布",
     "Strand von Anda": "安达海滩",
-    "Mittag mit Blick auf die Terrassen": "边吃午饭边看梯田",
+    "Mittag mit Blick auf die Terrassen": "看着梯田吃午餐",
     "Einfaches Essen im Farm-Restaurant oben an der Treppe zum Wasserfall.": "在瀑布台阶上方的农场餐厅吃简单的饭菜。",
     "Abfahrt mit Fahrer nach Candijay (ca. 2,5 h)": "和司机出发去坎迪哈伊（约2.5小时）",
     "Über die Küstenstraße im Süden Bohols.": "走薄荷岛南部的沿海公路。",
     "Fahrer ~₱3.500–4.500 für beide": "两人司机费约₱3,500–4,500",
     "Schüsselförmige Terrassen, bewässert vom Cadapdapan-Fluss. Der beste Blick von der Farm oben an der Treppe.": "碗状的梯田，由卡达普达潘河灌溉。最好的景色在台阶上方的农场。",
     "Ein kurzer Spaziergang auf den Feldrainen lohnt sich — mit örtlichem Guide.": "跟当地向导在田埂上走一走很值得。",
-    "Can-umantad-Wasserfall: 400 Stufen hinunter": "坎乌曼塔德瀑布：往下走400级台阶",
+    "Can-umantad-Wasserfall: 400 Stufen hinunter": "坎乌曼塔德瀑布：下400级台阶",
     "Höchster Wasserfall Bohols, rund 18 m, mit Becken zum Baden.": "薄荷岛最高的瀑布，约18米，有可以游泳的水潭。",
     "Badesachen und rutschfeste Sandalen mitnehmen.": "带上泳衣和防滑凉鞋。",
     "~₱400–600 für beide": "两人约₱400–600",
@@ -5637,7 +5752,7 @@
     "Tagbilaran → Siquijor (Fähre)": "塔比拉兰 → 锡基霍尔岛（渡轮）",
     "~2 h Fähre": "约2小时渡轮",
     "Capilay-Quelle gratis": "Capilay泉免费",
-    "Ankommen auf Siquijor": "抵达锡基霍尔岛",
+    "Ankommen auf Siquijor": "抵达锡基霍尔",
     "Strand in San Juan": "圣胡安的海滩",
     "~₱500 Taxi": "出租车约₱500",
     "~₱800–1.200 p.P.": "每人约₱800–1,200",
@@ -5950,7 +6065,168 @@
     "nicht kostenlos stornierbar": "不可免费取消",
     "Frühstück inklusive": "含早餐",
     "Frühstück gegen Aufpreis": "早餐另付",
-    "kein Frühstück": "不含早餐"
+    "kein Frühstück": "不含早餐",
+    "Silvester im Eis: vormittags die Amurtiger, ab Mittag die Eiswelt mit Express-Pass — um 15 Uhr die Ice Show, danach Paläste aus Eisblöcken, die sich bei Einbruch der Dunkelheit in allen Farben beleuchten. Um Mitternacht Feuerwerk über den Eistürmen.": "冰雪跨年：上午看东北虎，中午起持快速通道票游冰雪大世界——15点观看哈冰秀，之后冰建宫殿在夜幕降临时亮起五彩灯光。午夜冰塔上空烟花绽放。",
+    "Neujahr gemütlich: vormittags die riesigen Schneeskulpturen auf der Sonneninsel, dann auf den gefrorenen Songhua-Fluss mit Schlitten und Eisrutschen. Abends steigt ihr in den Schlafwagen — und wacht morgen in Peking auf.": "元旦慢游：上午去太阳岛看巨型雪雕，然后到冰封的松花江上滑雪橇、玩冰滑梯。晚上登上卧铺列车——明早在北京醒来。",
+    "Eiswelt mit Express-Pass: Einlass, Frozen-Bereich, Riesenrad": "冰雪大世界快速通道：入园、冰雪奇缘主题区、摩天轮",
+    "gebucht (Express-Pass)": "已预订（快速通道票）",
+    "Einlass 10:00–21:30 mit Pass und Gesichtsscan · kein Wiedereinlass · große Rutsche mit Express erst ab 160 cm Körpergröße": "入园时间10:00–21:30，凭护照及人脸识别 · 出园后不可再入 · 超级冰滑梯身高须160厘米以上",
+    "Harbin Ice Show (VIP-Plätze)": "哈冰秀（VIP座位）",
+    "Eisakrobatik, Eiskunstlauf und Tanz – die Show „Begegnung mit Harbin“, ca. 40 Min.": "冰上杂技、花样滑冰与舞蹈——《遇见·哈尔滨》，约40分钟。",
+    "im Express-Pass": "含在快速通道票内",
+    "Spätestens 14:30 am Show-Eingang – ab 15:15 kein Einlass mehr": "最晚14:30到达演出检票口——15:15后不再入场",
+    "Dämmerung und Beleuchtung, Rutsche mit Express, Aufwärmen in den Wärmehallen": "黄昏与灯光、快速通道滑冰滑梯、在暖房取暖",
+    "Gegen 21 Uhr aufwärmen, dann rechtzeitig einen Platz mit Sicht aufs Feuerwerk suchen": "21点左右取暖，然后提前找好观看烟花的位置",
+    "Tigerpark ~¥90 · Eiswelt Express-Pass gebucht": "东北虎林园约¥90 · 冰雪大世界快速通道票已订",
+    "Sonneninsel ~¥240 · Eis-Karneval vor Ort": "太阳岛约¥240 · 冰雪嘉年华现场购票",
+    "Eiswelt Harbin – Express-Pass (Silvester)": "哈尔滨冰雪大世界——快速通道票（跨年）",
+    "31.12., Ice Show 15:00": "12月31日，哈冰秀15:00",
+    "2× Express-Pass über Trip.com (Buchungsnummern privat) · € 272,12 für 2 · Einlass 10:00–21:30 · 14:30 am Show-Eingang · kostenlos stornierbar bis 30.12., 23:59 Ortszeit Harbin": "携程快速通道票2张（订单号保密）· 两人€272.12 · 入园10:00–21:30 · 14:30到演出检票口 · 哈尔滨时间12月30日23:59前可免费取消",
+    "Schlafwagen Z18 auf Trip.com vorbestellen": "在携程预订Z18卧铺",
+    "Verkauf öffnet am 18.12. – jetzt schon „Book in advance“: Z18, Fr 1.1., 21:19, Soft Sleeper (软卧), Hard Sleeper als Ausweich zulassen, beide Pässe.": "12月18日开售——现在即可预约：Z18，1月1日21:19，软卧（可接受硬卧），两本护照。",
+    "Schlafwagen Z18: Hat die Vorbestellung geklappt?": "Z18卧铺：预约成功了吗？",
+    "Heute öffnet der Verkauf für den 1.1. Bei Trip.com prüfen, ob die Tickets ausgestellt sind – sonst sofort Alternative buchen (Schnellzug Harbin West → Peking oder Flug).": "今天开售1月1日车票。请在携程确认是否出票——否则立即改订高铁（哈尔滨西→北京）或机票。",
+    "Schneeaffen-Webticket kaufen (21.12.)": "购买雪猴门票（12月21日）",
+    "2 Tickets à ¥880 für Mo 21.12. – gilt nur für den gebuchten Tag. Plan B am 22.12. um 9:00 vor Ort für ¥1.000.": "12月21日门票2张，每张¥880——仅限当天有效。备选：12月22日9点现场购票¥1,000。",
+    "Shibuya Sky 19.12. zum Sonnenuntergang buchen": "预订12月19日涩谷SKY日落时段",
+    "Zeitfenster ca. 15:45 – die Sonnenuntergangs-Slots sind schnell weg.": "约15:45时段——日落时段很快售罄。",
+    "Restaurants Heiligabend & Weihnachten reservieren": "预订平安夜和圣诞餐厅",
+    "Kanazawa 24.12., 18:30 (keine Krabbe, keine Innereien) · Pontochō Robin Kyoto 25.12., 19:30 (Fensterplatz).": "金泽12月24日18:30（不吃螃蟹、不吃内脏）· 京都先斗町Robin 12月25日19:30（靠窗）。",
+    "Peking/Datong vorbereiten: Yungang-Grotten, Hängendes Kloster, Fahrer": "准备北京/大同：云冈石窟、悬空寺、司机",
+    "Yungang + Hängendes Kloster (4.1.) nur online, begrenzt · Fahrer Jinshanling (3.1.) und Datong (4.1.) über Hotel oder Agentur anfragen.": "云冈+悬空寺（1月4日）仅限网上预约，名额有限 · 金山岭（1月3日）和大同（1月4日）司机请通过酒店或旅行社预约。",
+    "Hotel Mactan: Kofferaufbewahrung schriftlich bestätigen lassen": "麦克坦酒店：书面确认行李寄存",
+    "Zwei große Koffer vom 6. bis 10.1. – Bestätigung per Mail einholen.": "1月6日至10日寄存两个大行李箱——请邮件确认。",
+    "Bohol: Mietwagen und Unterkünfte entscheiden": "薄荷岛：确定租车和住宿",
+    "Aufteilen auf zwei Orte? Mietwagen 6.–8.1. (Bohol Car Rental) und Unterkünfte buchen.": "是否分两个地方住？预订1月6日至8日租车（Bohol Car Rental）和住宿。",
+    "JAF: Druck-Nummer für Yaras Übersetzung da?": "JAF：Yara译文的打印号码到了吗？",
+    "Auf der JAF-My-Page nachsehen. Nummer gilt 1 Woche – falls sie vor dem 18.12. abläuft, dort neu erzeugen.": "请在JAF个人页面查看。号码有效期1周——若在12月18日前过期，请重新生成。",
+    "JAF-Übersetzung im Konbini drucken": "在便利店打印JAF译文",
+    "7-Eleven/FamilyMart/Lawson → Netprint → Nummer eingeben, ¥20 pro Seite. Nur einmal druckbar – vor dem Bezahlen prüfen.": "7-Eleven/全家/罗森 → Netprint → 输入号码，每页¥20。只能打印一次——付款前请检查。",
+    "Fähren Cebu – Bohol – Siquijor buchen (OceanJet)": "预订宿务—薄荷—锡基霍尔渡轮（OceanJet）",
+    "6.1. Cebu → Bohol · 8.1. Bohol → Siquijor · 10.1. Siquijor → Cebu (über Tagbilaran).": "1月6日宿务→薄荷 · 1月8日薄荷→锡基霍尔 · 1月10日锡基霍尔→宿务（经塔比拉兰）。",
+    "Fahrer Ost-Bohol (Candijay & Anda) für 7.1. anfragen": "预约1月7日薄荷东部司机",
+    "Über das Hotel in Panglao, ca. ₱3.500–4.500.": "通过邦劳酒店预约，约₱3,500–4,500。",
+    "¥409,5 p.P. — Verkauf ab 18.12., jetzt auf Trip.com vorbestellen": "每人¥409.5——12月18日开售，现在可在携程预约",
+    "Erinnerung": "提醒",
+    "Erinnerungen": "提醒",
+    "Erledigt": "已完成",
+    "Später": "稍后",
+    "Öffnen": "打开",
+    "fällig seit": "到期于",
+    "Später erinnern": "稍后提醒",
+    "Silvester im Eis: vormittags gemütlich am gefrorenen Songhua und an der Sophienkathedrale, ab Mittag die Eiswelt mit Express-Pass — um 15 Uhr die Ice Show, danach Paläste aus Eisblöcken, die sich bei Einbruch der Dunkelheit in allen Farben beleuchten. Um Mitternacht Feuerwerk über den Eistürmen.": "冰雪跨年：上午在冰封的松花江畔和圣索菲亚教堂悠闲漫步，中午起持快速通道票游冰雪大世界——15点观看哈冰秀，之后冰建宫殿在夜幕降临时亮起五彩灯光。午夜冰塔上空烟花绽放。",
+    "Stalinpark und Hochwasser-Denkmal am gefrorenen Songhua, Sophienkathedrale bei Tag": "斯大林公园和防洪纪念塔（冰封的松花江畔），白天的圣索菲亚教堂",
+    "Spaziergang am Flussufer mit Blick auf das Eis, dann die Kathedrale bei Tageslicht – innen ein kleines Architekturmuseum.": "沿江边散步观赏冰面，然后白天参观教堂——内部是一座小型建筑艺术馆。",
+    "Kathedrale innen ~¥20": "教堂内部约¥20",
+    "Am 30.12. habt ihr sie schon beleuchtet gesehen – bei Tag wirken Kuppeln und Ziegel ganz anders": "12月30日已看过夜景——白天的穹顶和红砖别有一番风味",
+    "Kathedrale innen ~¥20 · Eiswelt Express-Pass gebucht": "教堂内部约¥20 · 冰雪大世界快速通道票已订",
+    "Bohol: Südküste nach Anda": "薄荷岛：沿南海岸前往安达",
+    "Mietwagen ab Tagbilaran, Doppelwasserfall in Dimiao, Calamay in Jagna und Abend am Strand von Anda": "从塔比拉兰自驾，迪米奥双瀑布，哈格纳品尝卡拉迈，傍晚在安达海滩",
+    "Mit der Fähre nach Bohol, dann im eigenen Auto an der ruhigen Südküste entlang: Baden am Doppelwasserfall von Dimiao, Calamay in Jagna probieren und abends ankommen am weißen Strand von Anda – fast ohne Touristen.": "乘渡轮到薄荷岛，然后自驾沿宁静的南海岸前行：在迪米奥双瀑布游泳，在哈格纳品尝卡拉迈，傍晚抵达几乎没有游客的安达白沙滩。",
+    "Cebu → Tagbilaran (Fähre) · Südküste → Anda (Mietwagen)": "宿务→塔比拉兰（渡轮）· 南海岸→安达（租车）",
+    "~2 h Fähre + ~3 h Fahrt": "渡轮约2小时 + 车程约3小时",
+    "Twin Falls kleiner Eintritt · Bargeld mitnehmen": "双瀑布门票少量 · 请带现金",
+    "Sonnenuntergang ca. 17:35 – vor Einbruch der Dunkelheit in Anda sein. Ist das Auto erst nach 13:30 übergeben: Kinahugan Falls (fast am Weg) statt Twin Falls.": "日落约17:35——天黑前到达安达。若13:30后才取车：改去几乎顺路的Kinahugan瀑布。",
+    "Dimiao Twin Falls": "迪米奥双瀑布",
+    "Calamay in Jagna": "哈格纳的卡拉迈",
+    "Abend am Quinale Beach": "傍晚的奎纳莱海滩",
+    "Calamay als Snack in Jagna": "在哈格纳吃卡拉迈小吃",
+    "Abendessen im Strandresort in Anda – frischer Fisch": "在安达海滩度假村吃晚餐——新鲜鱼",
+    "Grab von Mactan zu Pier 1 in Cebu City (ca. 30–45 Min)": "从麦克坦乘Grab到宿务1号码头（约30–45分钟）",
+    "Fährzeit beim Buchen so wählen, dass ihr bis ca. 12:30 in Tagbilaran seid": "订票时选择约12:30前到达塔比拉兰的班次",
+    "Genaue Abfahrt noch offen – Hauptsache Ankunft bis ca. 12:30.": "具体开船时间待定——12:30前到达即可。",
+    "Mietwagen am Hafen übernehmen": "在码头取租车",
+    "Toyota Vios von MK Car Rental (Bestätigung offen).": "MK租车公司的丰田Vios（待确认）。",
+    "₱3.400 für 3 Tage": "三天₱3,400",
+    "Auto rundum fotografieren und filmen: Kratzer, Reifen, Innenraum, Tank": "全方位拍照录像：划痕、轮胎、内饰、油量",
+    "Dimiao Twin Falls: Baden im Doppelwasserfall": "迪米奥双瀑布：瀑布下游泳",
+    "Zwei Wasserfälle stürzen nebeneinander über Stufen in ruhige Becken – wenig besucht.": "两道瀑布并排落入平静的水潭——游客很少。",
+    "kleiner Eintritt": "少量门票",
+    "Abstecher ins Hinterland, ca. 30 Min pro Richtung; Schwimmsachen griffbereit": "需拐入内陆，单程约30分钟；泳衣放在手边",
+    "Jagna: Calamay probieren": "哈格纳：品尝卡拉迈",
+    "Süße Spezialität aus Klebreis, Kokosmilch und Zucker – Jagna ist dafür berühmt.": "糯米、椰奶和糖做成的甜点——哈格纳以此闻名。",
+    "~₱100": "约₱100",
+    "Anda: Check-in, Abend am Quinale Beach": "安达：入住，傍晚在奎纳莱海滩",
+    "Weißer Sand, kaum Menschen. Anda liegt an der Ostküste – morgen früh Sonnenaufgang über dem Meer.": "白沙滩，人很少。安达位于东海岸——明早可看海上日出。",
+    "Abendessen in Anda": "在安达吃晚餐",
+    "Kinahugan Falls (Jagna)": "Kinahugan瀑布（哈格纳）",
+    "Spende": "随意捐款",
+    "Drei Kaskaden mit großem Badebecken, fast an der Route – Plan B, wenn es zeitlich knapp wird.": "三级瀑布和大水潭，几乎顺路——时间紧时的备选。",
+    "Badiang Spring (Valencia)": "巴迪昂泉（瓦伦西亚）",
+    "klein": "少量",
+    "Natürliche Quelle mit Badebecken direkt an der Küstenstraße – kurze Abkühlung.": "海岸公路旁带泳池的天然泉水——短暂消暑。",
+    "Kirche Baclayon": "巴克莱永教堂",
+    "Museum ~₱50": "博物馆约₱50",
+    "Eine der ältesten Steinkirchen der Philippinen (1727), direkt am Weg.": "菲律宾最古老的石头教堂之一（1727年），就在路边。",
+    "Reisterrassen, Wasserfall & Chocolate Hills": "梯田、瀑布与巧克力山",
+    "Morgens Strand in Anda, dann Cadapdapan, Can-umantad und die Chocolate Hills – abends am Loboc-Fluss": "上午安达海滩，然后卡达普达潘梯田、坎乌曼塔德瀑布和巧克力山——晚上在洛博克河畔",
+    "Der Morgen gehört dem Strand von Anda. Danach geht es durch das grüne Hinterland: zu den Reisterrassen von Cadapdapan, 400 Stufen hinunter zum Can-umantad, dem höchsten Wasserfall Bohols, und am Nachmittag zu den Chocolate Hills. Durch den Mahagoni-Wald erreicht ihr Loboc am Fluss.": "早上在安达海滩度过。然后穿过绿色内陆：去卡达普达潘梯田，走400级台阶下到薄荷岛最高的坎乌曼塔德瀑布，下午去巧克力山。穿过桃花心木森林到达河畔的洛博克。",
+    "Anda → Candijay → Carmen → Bilar → Loboc (Mietwagen)": "安达→坎迪哈伊→卡门→比拉尔→洛博克（租车）",
+    "~3 h Fahrt verteilt": "分段车程约3小时",
+    "Reisterrassen & Wasserfall ~₱40–50 · Chocolate Hills ~₱100": "梯田和瀑布约₱40–50 · 巧克力山约₱100",
+    "Spätestens 14:00 in Candijay losfahren, damit ihr vor Einbruch der Dunkelheit (ca. 17:35) in Loboc seid. Wird es knapp: Bilar auslassen.": "最晚14:00从坎迪哈伊出发，以便在天黑（约17:35）前到达洛博克。时间紧就跳过比拉尔。",
+    "Abendessen am Loboc-Fluss": "在洛博克河畔吃晚餐",
+    "Sonnenaufgang über dem Meer (wer mag)": "海上日出（自愿）",
+    "Strand und Frühstück am Quinale Beach": "奎纳莱海滩游泳和早餐",
+    "Schwimmen, bevor andere kommen.": "趁人少游泳。",
+    "Grüne Terrassen, die sich wie eine Schüssel ins Tal legen.": "层层绿色梯田如碗状铺进山谷。",
+    "~₱20": "约₱20",
+    "Im Jänner meist grün; Bargeld für die kleinen Eintritte": "一月通常是绿色的；带现金付小额门票",
+    "Der höchste Wasserfall Bohols, mit Badebecken.": "薄荷岛最高的瀑布，可游泳。",
+    "~₱30": "约₱30",
+    "Chocolate Hills: Aussichtspunkt Carmen": "巧克力山：卡门观景台",
+    "Über 1.200 kegelförmige Hügel im Nachmittagslicht.": "1200多座圆锥形小山，下午光线柔和。",
+    "Mahagoni-Wald von Bilar (Fotostopp)": "比拉尔桃花心木森林（拍照停留）",
+    "Die Straße führt direkt durch den schattigen Wald.": "公路直接穿过阴凉的森林。",
+    "Loboc: Check-in am Fluss": "洛博克：河畔入住",
+    "Abendessen am Fluss": "河畔晚餐",
+    "Höhlenpool Kabagnow (Anda)": "卡巴格诺洞穴泳池（安达）",
+    "Süßwasser-Höhlenpool zum Hineinspringen – statt Strand am Morgen.": "可跳水的淡水洞穴泳池——可替代早上的海滩。",
+    "Canawa Cold Spring (Candijay)": "卡纳瓦冷泉（坎迪哈伊）",
+    "Quellpool zum Springen nahe Can-umantad; Zufahrt teils holprig.": "坎乌曼塔德附近可跳水的泉水池；道路部分颠簸。",
+    "Bambus-Hängebrücke über den Fluss, kurz vor Loboc.": "洛博克前的竹吊桥。",
+    "Loboc, Koboldmakis & Fähre nach Siquijor": "洛博克、眼镜猴与前往锡基霍尔的渡轮",
+    "Morgens auf dem Loboc-Fluss, Koboldmakis in Corella, Auto zurück und nachmittags mit der Fähre nach Siquijor": "早上在洛博克河上，科雷利亚看眼镜猴，还车后下午乘渡轮去锡基霍尔",
+    "Ein ruhiger Morgen auf dem grünen Loboc-Fluss, dann die winzigen Koboldmakis im Schutzgebiet von Corella. Mittags gebt ihr das Auto am Hafen zurück und nehmt am Nachmittag die Fähre nach Siquijor.": "在绿色的洛博克河上度过宁静的早晨，然后去科雷利亚保护区看小小的眼镜猴。中午在码头还车，下午乘渡轮前往锡基霍尔。",
+    "Loboc → Corella → Tagbilaran (Mietwagen) · Tagbilaran → Siquijor (Fähre)": "洛博克→科雷利亚→塔比拉兰（租车）· 塔比拉兰→锡基霍尔（渡轮）",
+    "~1 h Fahrt + ~2 h Fähre": "车程约1小时 + 渡轮约2小时",
+    "Tarsier ~₱150 · Kajak/SUP ~₱500 (geschätzt)": "眼镜猴约₱150 · 皮划艇/桨板约₱500（估计）",
+    "Fähre 15:20 vorher bestätigen. Auto mit vollem Tank zurückgeben, Quittung geben lassen.": "提前确认15:20的渡轮。满油还车，索取收据。",
+    "Loboc-Fluss am Morgen": "早晨的洛博克河",
+    "Koboldmakis in Corella": "科雷利亚的眼镜猴",
+    "Mittag in Tagbilaran vor der Rückgabe": "还车前在塔比拉兰吃午餐",
+    "Abendessen am Meer in San Juan": "在圣胡安海边吃晚餐",
+    "Kajak oder SUP auf dem Loboc-Fluss": "在洛博克河上划皮划艇或桨板",
+    "Morgens ist der Fluss ruhig und kühl – die Restaurant-Flussfahrten starten erst gegen Mittag.": "早上河面平静凉爽——餐厅游船要到中午才开。",
+    "~₱500 (geschätzt)": "约₱500（估计）",
+    "Spaziergang am Fluss und Kirche von Loboc": "河边散步，参观洛博克教堂",
+    "Koboldmakis im Schutzgebiet Corella": "在科雷利亚保护区看眼镜猴",
+    "Die winzigen Primaten der Tarsier Foundation – leise sein, kein Blitz.": "眼镜猴基金会保护的小小灵长类——保持安静，不开闪光灯。",
+    "Dieses Schutzgebiet statt der Gehege an der Straße bei Loboc wählen.": "选这个保护区，不要去洛博克路边的笼子。",
+    "Mittag in Tagbilaran": "在塔比拉兰吃午餐",
+    "Mietwagen am Hafen zurückgeben": "在码头还车",
+    "Vorher volltanken, Rückgabe-Fotos machen, Quittung geben lassen": "先加满油，拍还车照片，索取收据",
+    "Abfahrtszeit beim Buchen bestätigen": "订票时确认开船时间",
+    "Ankunft Siquijor, Transfer nach San Juan, Check-in": "抵达锡基霍尔，前往圣胡安，入住",
+    "Abendessen am Meer": "海边晚餐",
+    "Roller erst morgen früh über die Unterkunft mieten": "明早再通过住处租摩托车",
+    "Loboc-Flussfahrt mit Mittagsbuffet": "洛博克河自助午餐游船",
+    "Schwimmendes Restaurant – startet meist erst gegen Mittag, dann wird es bis 13:00 knapp.": "水上餐厅——通常中午才出发，那样13:00前还车会很紧。",
+    "Alte Steinkirche (1727) auf dem Weg zum Hafen, wenn Zeit bleibt.": "去码头路上的古老石头教堂（1727年），有时间可去。",
+    "Frühstück, Roller über die Unterkunft mieten, los Richtung Osten": "早餐，通过住处租摩托车，向东出发",
+    "OceanJet online (oceanjet.net) · 6.1. Vormittagsfähre mit Ankunft bis ca. 12:30 · 8.1. 15:20 Tagbilaran → Siquijor · 10.1. Siquijor → Cebu über Tagbilaran": "OceanJet网上购票 · 1月6日上午班次，约12:30前到达 · 1月8日15:20 塔比拉兰→锡基霍尔 · 1月10日锡基霍尔→宿务（经塔比拉兰）",
+    "Entfällt – ihr fahrt mit dem Mietwagen selbst.": "取消——你们自驾租车。",
+    "Mietwagen Bohol (MK Car Rental, Toyota Vios)": "薄荷岛租车（MK租车，丰田Vios）",
+    "6.1., 13:00 – 8.1., 13:00, Hafen Tagbilaran": "1月6日13:00–1月8日13:00，塔比拉兰码头",
+    "₱3.400 inkl. Wäsche · keine Kaution, kostenlos stornierbar · keine Versicherung für Mieter – vorsichtig fahren · Plan B: Bohol Car Rental (₱3.850)": "₱3,400含洗车 · 无押金，可免费取消 · 租客无保险——小心驾驶 · 备选：Bohol Car Rental（₱3,850）",
+    "Unterkunft Anda (6.1.)": "安达住宿（1月6日）",
+    "1 Nacht": "1晚",
+    "Strandresort am Quinale Beach oder in der Nähe": "奎纳莱海滩或附近的海滩度假村",
+    "Unterkunft Loboc (7.1.)": "洛博克住宿（1月7日）",
+    "Resort am Loboc-Fluss, gern mit Frühstück am Wasser": "洛博克河畔度假村，最好含水边早餐",
+    "Bohol: Mietwagen bestätigen, Unterkünfte Anda & Loboc buchen": "薄荷岛：确认租车，预订安达和洛博克住宿",
+    "MK Car Rental (Vios, ₱3.400) schriftlich bestätigen lassen · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen.": "让MK租车书面确认（Vios，₱3,400）· 预订安达海滩度假村（1月6日）和洛博克河畔度假村（1月7日）。",
+    "6.1. Cebu → Tagbilaran, Ankunft bis ca. 12:30 · 8.1. Tagbilaran → Siquijor 15:20 · 10.1. Siquijor → Cebu (über Tagbilaran).": "1月6日 宿务→塔比拉兰，约12:30前到达 · 1月8日 塔比拉兰→锡基霍尔15:20 · 1月10日 锡基霍尔→宿务（经塔比拉兰）。"
    }
   },
   {
