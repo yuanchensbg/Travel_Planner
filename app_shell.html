@@ -838,7 +838,7 @@ const cmtCfg = () => { const c = S.settings.cmt; return c && c.bin && c.key ? c 
 const cmtAll = () => CMTS || S.cmtCache || [];
 const cmtHead = (c, extra) => Object.assign({ 'X-Master-Key': c.key }, extra || {});
 const myName = () => VIEWER ? (S.settings.viewerName || '') : (S.settings.names || [])[S.settings.me != null ? S.settings.me : 0] || '';
-async function cmtFetch(c) { const r = await fetch(`${JB}/${c.bin}/latest`, { headers: cmtHead(c, { 'X-Bin-Meta': 'false' }) }); if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Kommentar-Zugang wird nicht akzeptiert' : 'Kommentare nicht erreichbar (' + r.status + ')'); const o = await r.json(); return o && Array.isArray(o.items) ? o : { app: 'meridian-comments', items: [] }; }
+async function cmtFetch(c) { const r = await fetch(`${JB}/${c.bin}/latest`, { cache: 'no-store', headers: cmtHead(c, { 'X-Bin-Meta': 'false' }) }); if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Kommentar-Zugang wird nicht akzeptiert' : 'Kommentare nicht erreichbar (' + r.status + ')'); const o = await r.json(); return o && Array.isArray(o.items) ? o : { app: 'meridian-comments', items: [] }; }
 async function cmtLoad(force) { const c = cmtCfg(); if (!c || !navigator.onLine) return cmtAll(); if (!force && CMTS && now() - CMT_T < 45000) return CMTS;
   try { const before = cmtAll().length, o = await cmtFetch(c); CMTS = o.items.filter((x) => !x.del && (!x.trip || x.trip === T.id)); CMT_T = now(); S.cmtCache = CMTS; await store.set(S);
     if (CMTS.length !== before || CMTS.some((x) => x.kind === 'visit')) cmtRefreshUi(); cmtNotify(); } catch (e) {} return cmtAll(); }
@@ -3633,7 +3633,7 @@ const recovList = () => [...new Set([...RECOV_DEFAULT, ...JB_OLD_BINS, ...((S.cl
 let RC_ERR = {}; const rcWait = (ms) => new Promise((r) => setTimeout(r, ms));
 /* behutsam lesen: Pause zwischen Anfragen, bei „zu viele Anfragen“ oder Netzfehler mit Wartezeit erneut versuchen */
 async function jbGetMeta(bin, ver) { for (let a = 0; a < 4; a++) { await rcWait(a ? 1500 * 2 ** a : 350);
-    try { const r = await fetch(`${JB}/${bin}/${ver || 'latest'}`, { headers: jbHead({ 'X-Bin-Meta': 'true' }) }); if (r.ok) { delete RC_ERR[bin]; return await r.json(); }
+    try { const r = await fetch(`${JB}/${bin}/${ver || 'latest'}`, { cache: 'no-store', headers: jbHead({ 'X-Bin-Meta': 'true' }) }); if (r.ok) { delete RC_ERR[bin]; return await r.json(); }
       let why = ''; try { why = ((await r.json()) || {}).message || ''; } catch (e) {} RC_ERR[bin] = `${r.status}${why ? ': ' + why : ''}`;
       if (r.status === 429 || r.status >= 500) continue; return null; }
     catch (e) { RC_ERR[bin] = 'keine Antwort (Netz/zu viele Anfragen)'; } } return null; }
@@ -4021,11 +4021,11 @@ async function partsWrite(c) { const parts = c.parts || {}; if (!Object.keys(par
 async function partsRead(o, mine, c) { const P = o && o.parts && o.parts[T.id]; if (!P) return; const PS = (o.psig && o.psig[T.id]) || {}; c.partSeen = c.partSeen || {};
   c.parts = c.parts || {}; for (const [name, ids] of Object.entries(P)) { const loc = c.parts[name] || []; c.parts[name] = ids.length >= loc.length ? ids.slice() : loc; }
   if (!mine) return; for (const [name, ids] of Object.entries(P)) { if (!VIEWER && ids.length && ids.every((id) => PS[id] && (c.partSeen[id] === PS[id] || (c.partSig && c.partSig[id] === PS[id])))) continue;
-    let all = [], gone = []; for (const id of ids) { let x = null, st = 0; try { const r = await fetch(`${JB}/${id}/latest`, { headers: jbHead({ 'X-Bin-Meta': 'false' }) }); st = r.status; if (r.ok) x = await r.json(); } catch (e) { st = 0; }
+    let all = [], gone = []; for (const id of ids) { let x = null, st = 0; try { const r = await fetch(`${JB}/${id}/latest`, { cache: 'no-store', headers: jbHead({ 'X-Bin-Meta': 'false' }) }); st = r.status; if (r.ok) x = await r.json(); } catch (e) { st = 0; }
       if (!x || !Array.isArray(x.items)) { if (st === 404 || st === 400 || st === 401 || st === 403 || (x && !Array.isArray(x.items))) { gone.push(id); continue; } throw new Error(`Zusatzspeicher „${PART_LBL[name] || name}“ (${id}) nicht lesbar${st ? ' – Fehler ' + st : ' – keine Antwort'}`); }
       if (x.trip && x.trip !== T.id) continue; all = all.concat(x.items); if (PS[id]) c.partSeen[id] = PS[id]; }
     /* gelöschter Zusatzspeicher: nicht den ganzen Abgleich blockieren – Verweis entfernen, lokale Daten bleiben und werden neu ausgelagert */
-    if (gone.length) { c.parts[name] = (c.parts[name] || []).filter((id) => !gone.includes(id)); if (!c.parts[name].length) delete c.parts[name]; c.partGone = [...new Set([...(c.partGone || []), ...gone])]; toast(`Zusatzspeicher „${PART_LBL[name] || name}“ fehlt bei JSONBin – lokale Daten bleiben, wird neu angelegt`); }
+    if (gone.length) { c.parts[name] = (c.parts[name] || []).filter((id) => !gone.includes(id)); if (!c.parts[name].length) delete c.parts[name]; c.partGone = [...new Set([...(c.partGone || []), ...gone])]; DIRTY = true; toast(`Zusatzspeicher „${PART_LBL[name] || name}“ fehlt bei JSONBin – lokale Daten bleiben, wird neu angelegt`); }
     if (all.length || !gone.length) mine[name] = all; } }
 function cloudSplit(c) { const st = slimSt(payload().state), cp = c.parts = c.parts || {};
   const cand = PART_ORDER.filter((k) => !cp[k] && (st[k] || []).length).sort((a, b) => JSON.stringify(st[b]).length - JSON.stringify(st[a]).length);
@@ -4038,12 +4038,12 @@ const jbHead = (extra) => Object.assign({ [S.cloud.kind === 'access' ? 'X-Access
 let SYNCING = false;
 /* Sicherheitsnetz: voller Speicher → automatischer Umzug; alle anderen folgen der Umzugsnotiz */
 const jbPrev = (c, b) => { c.prevBins = [...new Set([...(c.prevBins || []), b])].slice(-12); };
-async function jbGet(bin) { const r = await fetch(`${JB}/${bin}/latest`, { headers: jbHead({ 'X-Bin-Meta': 'false' }) }); if (!r.ok) return null; try { return await r.json(); } catch (e) { return null; } }
+async function jbGet(bin) { const r = await fetch(`${JB}/${bin}/latest`, { cache: 'no-store', headers: jbHead({ 'X-Bin-Meta': 'false' }) }); if (!r.ok) return null; try { return await r.json(); } catch (e) { return null; } }
 /* Speicher-ID wechseln: Daten zusammenführen, alte Speicher auslesen und weiterleiten */
 let JB_CARRY = {};
 async function cloudSwitch(nb, opts) { opts = opts || {}; const c = S.cloud; nb = String(nb || '').trim();
   if (!/^[a-f0-9]{24}$/i.test(nb)) { if (!opts.quiet) toast('Die Speicher-ID sieht nicht richtig aus (24 Zeichen, nur 0–9 und a–f)'); return false; }
-  if (nb !== c.bin) { const t = await fetch(`${JB}/${nb}/latest`, { headers: jbHead({ 'X-Bin-Meta': 'false' }) });
+  if (nb !== c.bin) { const t = await fetch(`${JB}/${nb}/latest`, { cache: 'no-store', headers: jbHead({ 'X-Bin-Meta': 'false' }) });
     if (!t.ok) { if (!opts.quiet) toast(`Speicher ${nb} ist mit eurem Schlüssel nicht erreichbar (${t.status})`); return false; } }
   const old = c.bin, olds = [...new Set([old, ...(opts.alsoOld || [])])].filter((b) => b && b !== nb);
   try { const list = await bkList(); list.unshift({ t: now(), reason: 'vor Speicher-Wechsel', dev: S.settings.device || 'dieses Handy', state: JSON.parse(JSON.stringify(payload().state)) }); await bkSave(list); } catch (e) {}
@@ -4060,7 +4060,7 @@ async function syncNow(manual) {
   try {
     if (c.prevBins && c.prevBins.length && now() - (c.ptrCheck || 0) > 30 * 6e4) { c.ptrCheck = now(); const op = await jbGet(c.prevBins[c.prevBins.length - 1]); if (op && op.moved && op.moved !== c.bin && !(c.prevBins || []).includes(op.moved)) { jbPrev(c, c.bin); c.bin = op.moved; await store.set(S); } }
     let r, o, hops = 0;
-    for (;;) { r = await fetch(`${JB}/${c.bin}/latest`, { headers: jbHead({ 'X-Bin-Meta': 'false' }) });
+    for (;;) { r = await fetch(`${JB}/${c.bin}/latest`, { cache: 'no-store', headers: jbHead({ 'X-Bin-Meta': 'false' }) });
     if (!r.ok) { let why = ''; try { const j = await r.json(); why = (j && j.message) || ''; } catch (e) {}
       const quota = /request|limit|exceed|quota|plan/i.test(why);
       throw new Error(quota ? `JSONBin-Kontingent aufgebraucht (${r.status}) — im JSONBin-Konto unter „Usage“ prüfen` : r.status === 401 ? `Schlüssel wird nicht akzeptiert (401${why ? ': ' + why : ''}) — falscher oder geänderter Schlüssel` : r.status === 403 ? `Kein Zugriff auf diesen Speicher (403${why ? ': ' + why : ''}) — Speicher gehört vermutlich zu einem anderen JSONBin-Konto` : r.status === 404 ? 'Speicher nicht gefunden (404) — Speicher-ID prüfen' : 'JSONBin antwortet mit Fehler ' + r.status + (why ? ': ' + why : '')); }
