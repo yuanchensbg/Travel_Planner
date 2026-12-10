@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.09-1645';
+const APP_VERSION = '2026.12.10-0934';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3103,7 +3103,7 @@ function delBlock() { if (VIEWER) return ''; const bkAlive = (id) => live(S.bk2 
 const SOS = IS_BG ? [['Bulgarien', [['Notruf (alle Dienste)', '112'], ['Polizei', '166'], ['Rettung', '150'], ['Feuerwehr', '160']]]] : !IS_MAYA ? [['China', [['Polizei', '110'], ['Rettung', '120'], ['Feuerwehr', '119']]], ['Japan', [['Polizei', '110'], ['Rettung & Feuerwehr', '119']]], ['Südkorea', [['Polizei', '112'], ['Rettung & Feuerwehr', '119']]], ['Philippinen', [['Notruf', '911']]]] : [['Mexiko', [['Notruf', '911']]], ['Guatemala', [['Polizei', '110'], ['Rotes Kreuz', '125']]], ['El Salvador', [['Notruf, Polizei', '911']]], ['Honduras', [['Polizei', '911'], ['Rotes Kreuz', '195']]], ['Kanada (Toronto)', [['Notruf', '911']]]];
 const TZ = IS_BG ? [['Bulgarien', 'UTC+2, 1 h vor Wien']] : !IS_MAYA ? [['Japan, Südkorea', 'UTC+9, 8 h vor Wien'], ['China, Philippinen', 'UTC+8, 7 h vor Wien']] : [['Cancún, Tulum, Bacalar', 'UTC−5, 6 h hinter Wien'], ['Yucatán, Campeche', 'UTC−6, 7 h hinter Wien'], ['Guatemala, El Salvador, Honduras', 'UTC−6, 7 h hinter Wien'], ['Toronto', 'UTC−5, 6 h hinter Wien']];
 function bkHtml(b) { const a = dayById(b.fromDay), z = dayById(b.toDay || b.fromDay);
-  return `<div class="item"><span class="mark c">${esc(b.kind[0])}</span><div><b>${esc(b.title)}</b>${payOf(b) !== 'none' ? ` <span class="tagalt" style="color:var(--cenote);border-color:var(--cenote)">${payOf(b) === 'full' ? 'bezahlt' : 'teilweise bezahlt'}</span>` : ''}<br>
+  return `<div class="item"><span class="mark c">${esc(String(b.kind || '•')[0])}</span><div><b>${esc(b.title || b.what || b.place || 'Buchung')}</b>${payOf(b) !== 'none' ? ` <span class="tagalt" style="color:var(--cenote);border-color:var(--cenote)">${payOf(b) === 'full' ? 'bezahlt' : 'teilweise bezahlt'}</span>` : ''}<br>
     <span class="meta">${esc(b.kind)}${a ? `, ${a.ds}${z && z.id !== a.id ? ' bis ' + z.ds : ''}` : ''}${b.time ? ', ' + esc(b.time) : ''}${b.provider ? ', ' + esc(b.provider) : ''}</span>
     ${b.code ? `<br><span style="font-variant-numeric:tabular-nums;letter-spacing:.04em">Code ${esc(b.code)}</span>` : ''}${b.price ? `<br><span class="meta">${(+b.price).toLocaleString('de-DE')} ${esc(b.cur)}</span>` : ''}${b.cxlDate ? '<br>' + cxlBadge(b) : ''}
     ${b.place ? `<br><a href="${nav(b.place)}" target="_blank" rel="noopener">Navi: ${esc(b.place)}</a>` : ''}${b.link ? `<br><a href="${esc(b.link)}" target="_blank" rel="noopener">Buchung öffnen</a>` : ''}${b.note ? `<br><span class="meta">${esc(b.note)}</span>` : ''}</div>
@@ -3654,8 +3654,12 @@ async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toa
       for (const it of arr) { const id = (it && (it.record || it.id || (it.metadata && it.metadata.id))) || ''; if (/^[a-f0-9]{24}$/i.test(id) && !todo.includes(id)) { todo.push(id); listed++; } }
       const nl = arr[arr.length - 1]; const nid = nl && (nl.record || nl.id); if (!nid || nid === last || arr.length < 10) break; last = nid; } } catch (e) {}
   if (listed) log.push(`Im Konto zusätzlich gefunden: ${listed} Speicher`);
+
   const cnt = (o) => ['expenses', 'bk2', 'checkins', 'photos', 'docs', 'spots', 'items', 'repay', 'cars'].map((k) => (o[k] || []).length).reduce((a, b) => a + b, 0) + Object.keys(o.hotels || {}).length + Object.keys(o.bookings || {}).length + Object.keys(o.notes || {}).length;
   let sub = []; const take = (st, where) => { if (!st || typeof st !== 'object') return; const n = mergeState(st); total += n; if (n) sub.push(`  + ${n} Einträge aus ${where}`); };
+  /* automatische Sicherungen auf diesem Gerät (alle 6 Std., bis zu 20) ebenfalls durchsuchen – nur hinzufügen */
+  try { const bl = await bkList(); let nb = 0; for (const b of bl) { if (!b || !b.state) continue; sub = []; take(b.state, `Gerätesicherung ${new Date(b.t).toLocaleString('de-AT', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}`); nb++; if (sub.length) log.push(...sub); }
+    log.push(`Gerätesicherungen geprüft: ${nb}`); } catch (e) {}
   for (let qi = 0; qi < todo.length; qi++) { const bin = todo[qi]; if (seen.has(bin)) continue; seen.add(bin); sub = [];
     const head = await jbGetMeta(bin); if (!head) { const er = RC_ERR[bin] || ''; log.push(`${bin}: nicht lesbar — ${/^404/.test(er) ? 'gelöscht' : /^40[13]/.test(er) ? 'kein Zugriff mit diesem Schlüssel (' + er + ')' : er || 'unbekannt'}`); if (/^429|keine Antwort/.test(er)) RC_LIMIT = true; continue; }
     const vmax = (head.metadata && +head.metadata.version) || 0, vers = [null]; for (let v = vmax - 1; v >= 1 && vers.length < 25; v--) vers.push(v);
