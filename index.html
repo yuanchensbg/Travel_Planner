@@ -570,7 +570,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.09-1641';
+const APP_VERSION = '2026.12.10-0934';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -3103,7 +3103,7 @@ function delBlock() { if (VIEWER) return ''; const bkAlive = (id) => live(S.bk2 
 const SOS = IS_BG ? [['Bulgarien', [['Notruf (alle Dienste)', '112'], ['Polizei', '166'], ['Rettung', '150'], ['Feuerwehr', '160']]]] : !IS_MAYA ? [['China', [['Polizei', '110'], ['Rettung', '120'], ['Feuerwehr', '119']]], ['Japan', [['Polizei', '110'], ['Rettung & Feuerwehr', '119']]], ['Südkorea', [['Polizei', '112'], ['Rettung & Feuerwehr', '119']]], ['Philippinen', [['Notruf', '911']]]] : [['Mexiko', [['Notruf', '911']]], ['Guatemala', [['Polizei', '110'], ['Rotes Kreuz', '125']]], ['El Salvador', [['Notruf, Polizei', '911']]], ['Honduras', [['Polizei', '911'], ['Rotes Kreuz', '195']]], ['Kanada (Toronto)', [['Notruf', '911']]]];
 const TZ = IS_BG ? [['Bulgarien', 'UTC+2, 1 h vor Wien']] : !IS_MAYA ? [['Japan, Südkorea', 'UTC+9, 8 h vor Wien'], ['China, Philippinen', 'UTC+8, 7 h vor Wien']] : [['Cancún, Tulum, Bacalar', 'UTC−5, 6 h hinter Wien'], ['Yucatán, Campeche', 'UTC−6, 7 h hinter Wien'], ['Guatemala, El Salvador, Honduras', 'UTC−6, 7 h hinter Wien'], ['Toronto', 'UTC−5, 6 h hinter Wien']];
 function bkHtml(b) { const a = dayById(b.fromDay), z = dayById(b.toDay || b.fromDay);
-  return `<div class="item"><span class="mark c">${esc(b.kind[0])}</span><div><b>${esc(b.title)}</b>${payOf(b) !== 'none' ? ` <span class="tagalt" style="color:var(--cenote);border-color:var(--cenote)">${payOf(b) === 'full' ? 'bezahlt' : 'teilweise bezahlt'}</span>` : ''}<br>
+  return `<div class="item"><span class="mark c">${esc(String(b.kind || '•')[0])}</span><div><b>${esc(b.title || b.what || b.place || 'Buchung')}</b>${payOf(b) !== 'none' ? ` <span class="tagalt" style="color:var(--cenote);border-color:var(--cenote)">${payOf(b) === 'full' ? 'bezahlt' : 'teilweise bezahlt'}</span>` : ''}<br>
     <span class="meta">${esc(b.kind)}${a ? `, ${a.ds}${z && z.id !== a.id ? ' bis ' + z.ds : ''}` : ''}${b.time ? ', ' + esc(b.time) : ''}${b.provider ? ', ' + esc(b.provider) : ''}</span>
     ${b.code ? `<br><span style="font-variant-numeric:tabular-nums;letter-spacing:.04em">Code ${esc(b.code)}</span>` : ''}${b.price ? `<br><span class="meta">${(+b.price).toLocaleString('de-DE')} ${esc(b.cur)}</span>` : ''}${b.cxlDate ? '<br>' + cxlBadge(b) : ''}
     ${b.place ? `<br><a href="${nav(b.place)}" target="_blank" rel="noopener">Navi: ${esc(b.place)}</a>` : ''}${b.link ? `<br><a href="${esc(b.link)}" target="_blank" rel="noopener">Buchung öffnen</a>` : ''}${b.note ? `<br><span class="meta">${esc(b.note)}</span>` : ''}</div>
@@ -3637,6 +3637,16 @@ async function jbGetMeta(bin, ver) { for (let a = 0; a < 4; a++) { await rcWait(
       let why = ''; try { why = ((await r.json()) || {}).message || ''; } catch (e) {} RC_ERR[bin] = `${r.status}${why ? ': ' + why : ''}`;
       if (r.status === 429 || r.status >= 500) continue; return null; }
     catch (e) { RC_ERR[bin] = 'keine Antwort (Netz/zu viele Anfragen)'; } } return null; }
+/* Unbekannte Formate: in der ganzen Struktur nach Einträgen suchen, die zu dieser Reise gehören (an den Tagen erkennbar) */
+function rcInfer(o) { const dayIds = new Set(days().map((d) => d.id)), mine = (x) => !(x.fromDay || x.day) || dayIds.has(x.fromDay) || dayIds.has(x.day) || (Array.isArray(x.day) && x.day.some((d) => dayIds.has(d)));
+  const found = { bk2: [], expenses: [], checkins: [], photos: [], docs: [], spots: [] }, seenIds = new Set(); let depth = 0;
+  const kindOf = (x) => x.kind && (x.fromDay || x.toDay) ? 'bk2' : (x.amount != null && x.cur) ? 'expenses' : (x.lat != null && x.lng != null && x.t) ? 'checkins' : (x.url && (x.day || x.t) && /cloudinary|https?:/.test(x.url)) ? 'photos' : null;
+  const walk = (v) => { if (depth > 8 || !v || typeof v !== 'object') return; depth++;
+    if (Array.isArray(v)) { for (const x of v) { if (x && typeof x === 'object' && x.id && !seenIds.has(x.id)) { const k = kindOf(x); if (k && mine(x)) { found[k].push(x); seenIds.add(x.id); continue; } } walk(x); } }
+    else for (const [k, x] of Object.entries(v)) { if (k === 'trips' && x && typeof x === 'object') { for (const [tid, st] of Object.entries(x)) if (tid === T.id) walk(st); continue; } walk(x); }
+    depth--; };
+  walk(o); const n = Object.values(found).reduce((a, b) => a + b.length, 0);
+  return { n, found, desc: Object.entries(found).filter(([, a]) => a.length).map(([k, a]) => `${a.length} ${PART_LBL[k] || k}`).join(', ') }; }
 async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toast('Erst mit dem Abgleich verbinden'); return; }
   const todo = [...new Set(list.filter((b) => /^[a-f0-9]{24}$/i.test(b)))], seen = new Set(), log = []; let total = 0; RC_LIMIT = false; RC_ERR = {};
   /* zusätzlich alle Speicher im Konto auflisten (auch Zusatzspeicher, deren IDs niemand notiert hat) */
@@ -3644,18 +3654,23 @@ async function recoverBins(list) { if (VIEWER || !S.cloud || !S.cloud.key) { toa
       for (const it of arr) { const id = (it && (it.record || it.id || (it.metadata && it.metadata.id))) || ''; if (/^[a-f0-9]{24}$/i.test(id) && !todo.includes(id)) { todo.push(id); listed++; } }
       const nl = arr[arr.length - 1]; const nid = nl && (nl.record || nl.id); if (!nid || nid === last || arr.length < 10) break; last = nid; } } catch (e) {}
   if (listed) log.push(`Im Konto zusätzlich gefunden: ${listed} Speicher`);
+
   const cnt = (o) => ['expenses', 'bk2', 'checkins', 'photos', 'docs', 'spots', 'items', 'repay', 'cars'].map((k) => (o[k] || []).length).reduce((a, b) => a + b, 0) + Object.keys(o.hotels || {}).length + Object.keys(o.bookings || {}).length + Object.keys(o.notes || {}).length;
   let sub = []; const take = (st, where) => { if (!st || typeof st !== 'object') return; const n = mergeState(st); total += n; if (n) sub.push(`  + ${n} Einträge aus ${where}`); };
+  /* automatische Sicherungen auf diesem Gerät (alle 6 Std., bis zu 20) ebenfalls durchsuchen – nur hinzufügen */
+  try { const bl = await bkList(); let nb = 0; for (const b of bl) { if (!b || !b.state) continue; sub = []; take(b.state, `Gerätesicherung ${new Date(b.t).toLocaleString('de-AT', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}`); nb++; if (sub.length) log.push(...sub); }
+    log.push(`Gerätesicherungen geprüft: ${nb}`); } catch (e) {}
   for (let qi = 0; qi < todo.length; qi++) { const bin = todo[qi]; if (seen.has(bin)) continue; seen.add(bin); sub = [];
     const head = await jbGetMeta(bin); if (!head) { const er = RC_ERR[bin] || ''; log.push(`${bin}: nicht lesbar — ${/^404/.test(er) ? 'gelöscht' : /^40[13]/.test(er) ? 'kein Zugriff mit diesem Schlüssel (' + er + ')' : er || 'unbekannt'}`); if (/^429|keine Antwort/.test(er)) RC_LIMIT = true; continue; }
     const vmax = (head.metadata && +head.metadata.version) || 0, vers = [null]; for (let v = vmax - 1; v >= 1 && vers.length < 25; v--) vers.push(v);
     let kind = '?';
     for (const v of vers) { const j = v == null ? head : await jbGetMeta(bin, v); if (!j) continue; const o = j.record || j, where = `${bin.slice(-6)}${v == null ? '' : ' v' + v}`;
-      if (o.app === 'rhyme-part') { kind = `Zusatzspeicher (${PART_LBL[o.name] || o.name}, Reise ${o.trip || '?'})`; if (o.trip === T.id && Array.isArray(o.items)) take({ [o.name]: o.items }, where); }
+      if (o.app === 'rhyme-part' || (o.name && Array.isArray(o.items))) { kind = `Zusatzspeicher (${PART_LBL[o.name] || o.name}, Reise ${o.trip || '?'})`; if (Array.isArray(o.items) && (o.trip === T.id || (!o.trip && rcInfer({ x: o.items }).n))) take({ [o.name]: o.trip ? o.items : o.items.filter((x) => { const ids = new Set(days().map((d) => d.id)); return !(x.fromDay || x.day) || ids.has(x.fromDay) || ids.has(x.day); }) }, where); }
       else if (o.app === 'rhyme' && o.trips) { kind = `Hauptspeicher (Reisen: ${Object.keys(o.trips).join(', ')})`; if (o.trips[T.id]) take(o.trips[T.id], where); const P = o.parts && o.parts[T.id]; if (P) for (const ids of Object.values(P)) for (const id of ids) if (!seen.has(id)) todo.push(id); }
       else if (o.trip && o.state) { kind = `Altformat (Reise ${o.trip})`; if (o.trip === T.id) take(o.state, where); }
       else if (o.moved) { kind = `Umzugsnotiz → ${o.moved}`; if (!seen.has(o.moved)) todo.push(o.moved); }
       else if (Array.isArray(o.expenses) || o.hotels || Array.isArray(o.bk2)) { kind = 'Reisedaten (ohne Reisekennung)'; take(o, where); }
+      if (kind === '?' || kind.startsWith('unbekannt')) { const r = rcInfer(o); kind = r.n ? `unbekanntes Format — erkannt: ${r.desc}` : `unbekanntes Format (Felder: ${Object.keys(o || {}).slice(0, 8).join(', ') || '–'})`; for (const [nm, arr] of Object.entries(r.found)) if (arr.length) take({ [nm]: arr }, where); }
       if (v == null && !vmax) break; }
     log.push(`${bin}: ${kind}${vmax > 1 ? ` · ${Math.min(vmax, 25)} Versionen geprüft` : ''}`, ...sub); }
   if (total) { await store.set(S); try { await syncNow(true); } catch (e) {} }

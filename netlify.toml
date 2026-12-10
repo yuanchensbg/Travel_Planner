@@ -1,0 +1,18 @@
+# Netlify veröffentlicht den Repo-Stamm direkt (kein Build-Schritt nötig: index.html ist schon gebaut und committet).
+[build]
+  publish = "."
+  command = ""
+
+# Service Worker und App immer frisch ausliefern, damit Updates sofort ankommen
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
