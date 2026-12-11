@@ -3285,17 +3285,17 @@
       {
        "id": "a22p5",
        "time": "17:15",
-       "text": "Anda: Check-in, Abend am Quinale Beach",
+       "text": "Anda: Check-in Casa.Anda, Abend am Quinale Beach",
        "place": "Quinale Beach, Anda, Bohol",
        "desc": "Weißer Sand, kaum Menschen. Anda liegt an der Ostküste – morgen früh Sonnenaufgang über dem Meer.",
        "cost": "",
-       "tip": "",
+       "tip": "Auto an der Straße parken; zum Strand und zum Essen 12–15 Min. zu Fuß",
        "dur": ""
       },
       {
        "id": "a22p6",
        "time": "19:00",
-       "text": "Abendessen in Anda",
+       "text": "Abendessen in Anda (zu Fuß, z. B. Anda Food Park)",
        "place": "Anda, Bohol",
        "desc": "",
        "cost": "",
@@ -3451,18 +3451,18 @@
       {
        "id": "a23p7",
        "time": "16:45",
-       "text": "Loboc: Check-in am Fluss",
-       "place": "Loboc, Bohol",
+       "text": "Check-in Loboc Riverside Inn am Fluss",
+       "place": "Loboc Riverside Inn and Restaurant, Poblacion Sawang, Loboc",
        "desc": "",
        "cost": "",
-       "tip": "",
+       "tip": "Bargeld für Extras mitnehmen – vor Ort nur Barzahlung",
        "dur": ""
       },
       {
        "id": "a23p8",
        "time": "19:00",
-       "text": "Abendessen am Fluss",
-       "place": "Loboc, Bohol",
+       "text": "Abendessen im Hotelrestaurant am Fluss",
+       "place": "Loboc Riverside Inn and Restaurant, Loboc",
        "desc": "",
        "cost": "",
        "tip": "",
@@ -3551,7 +3551,7 @@
        "place": "Loboc River, Loboc, Bohol",
        "desc": "Morgens ist der Fluss ruhig und kühl – die Restaurant-Flussfahrten starten erst gegen Mittag.",
        "cost": "~₱500 (geschätzt)",
-       "tip": "",
+       "tip": "Paddleboard gibt es direkt im Hotel; Frühstück inklusive 06:30–09:30",
        "dur": "1 h 30 Min"
       },
       {
@@ -4552,10 +4552,10 @@
     },
     {
      "id": "b40",
-     "prio": "Sofort",
+     "prio": "Gebucht ✓",
      "what": "Mietwagen Bohol (MK Car Rental, Toyota Vios)",
      "when": "6.1., 13:00 – 8.1., 13:00, Hafen Tagbilaran",
-     "note": "₱3.400 inkl. Wäsche · keine Kaution, kostenlos stornierbar · keine Versicherung für Mieter – vorsichtig fahren · Plan B: Bohol Car Rental (₱3.850)",
+     "note": "Bestätigt von Marjorie (MK Car Rental) · ₱3.450 bar bei Übergabe · Übergabe/Rückgabe Hafen Tagbilaran 13:00 · WhatsApp +63 948 051 2632 · keine Kaution · Automatik noch bestätigen lassen · keine Versicherung für Mieter",
      "day": [
       "a22",
       "a23",
@@ -4565,19 +4565,19 @@
     },
     {
      "id": "b41",
-     "prio": "Sofort",
-     "what": "Unterkunft Anda (6.1.)",
-     "when": "1 Nacht",
-     "note": "Strandresort am Quinale Beach oder in der Nähe",
+     "prio": "Angefragt",
+     "what": "Casa.Anda (Airbnb, 6.1.)",
+     "when": "6.–7.1., 1 Nacht · Anfrage ausstehend",
+     "note": "Airbnb, € 28,03 (Code privat) · Gastgeber Niel muss noch bestätigen · ca. 12–15 Min. zu Fuß zum Quinale Beach · Pool, Klimaanlage · Parken an der Straße · Ausweis nach Buchung über Airbnb schicken",
      "day": "a22",
      "kind": "Unterkunft"
     },
     {
      "id": "b42",
-     "prio": "Sofort",
-     "what": "Unterkunft Loboc (7.1.)",
-     "when": "1 Nacht",
-     "note": "Resort am Loboc-Fluss, gern mit Frühstück am Wasser",
+     "prio": "Gebucht ✓",
+     "what": "Loboc Riverside Inn and Restaurant (7.1.)",
+     "when": "7.–8.1., 1 Nacht · Deluxe-Doppelzimmer",
+     "note": "Expedia, bezahlt € 52,61 (Code privat) · Frühstück inkl. 06:30–09:30 · Check-in ab 15:00, Check-out 11:00 · Extras vor Ort nur bar · Poblacion Sawang, Loboc",
      "day": "a23",
      "kind": "Unterkunft"
     }
@@ -4818,12 +4818,28 @@
      "text": "Yungang + Hängendes Kloster (4.1.) nur online, begrenzt · Fahrer Jinshanling (3.1.) und Datong (4.1.) über Hotel oder Agentur anfragen."
     },
     {
+     "id": "rB1",
+     "code": "",
+     "url": "",
+     "utc": "20261212T080000Z",
+     "title": "Bohol: Mietwagen bestätigen, Unterkünfte Anda & Loboc buchen",
+     "text": "MK Car Rental (Vios, ₱3.400) schriftlich bestätigen lassen · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen."
+    },
+    {
      "id": "rP1",
      "code": "",
      "url": "",
      "utc": "20261212T081000Z",
      "title": "Hotel Mactan: Kofferaufbewahrung schriftlich bestätigen lassen",
      "text": "Zwei große Koffer vom 6. bis 10.1. – Bestätigung per Mail einholen."
+    },
+    {
+     "id": "rA1",
+     "utc": "20261212T153000Z",
+     "title": "Casa.Anda: Hat Niel die Buchung bestätigt?",
+     "text": "Niel hat bis ca. 16:30 Zeit. Bestätigt: Zeile aus „Meridian_Privat_Anda.txt“ unter Mehr → 🔒 Private Buchungsdaten importieren und Ausweise über Airbnb schicken. Abgelehnt oder keine Antwort: Viva La Rosa Hometel buchen (29 €, Pool, Parkplatz).",
+     "url": "https://www.airbnb.at/trips",
+     "code": ""
     },
     {
      "id": "rF2",
@@ -4856,14 +4872,6 @@
      "text": "TK1890, Abflug morgen 07:15 ab Wien — gegen 05:00 am Schalter. Koffer bis Shanghai durchchecken lassen, Sitzplätze bei turkishairlines.com wählen. Live-Status: flightradar24.com/data/flights/tk1890",
      "code": "(Code privat)",
      "url": "https://www.turkishairlines.com"
-    },
-    {
-     "id": "rB1",
-     "code": "",
-     "url": "",
-     "utc": "20261212T080000Z",
-     "title": "Bohol: Mietwagen bestätigen, Unterkünfte Anda & Loboc buchen",
-     "text": "MK Car Rental (Vios, ₱3.400) schriftlich bestätigen lassen · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen."
     },
     {
      "id": "r05",
@@ -6226,7 +6234,23 @@
     "Resort am Loboc-Fluss, gern mit Frühstück am Wasser": "洛博克河畔度假村，最好含水边早餐",
     "Bohol: Mietwagen bestätigen, Unterkünfte Anda & Loboc buchen": "薄荷岛：确认租车，预订安达和洛博克住宿",
     "MK Car Rental (Vios, ₱3.400) schriftlich bestätigen lassen · Strandresort in Anda (6.1.) und Flussresort in Loboc (7.1.) buchen.": "让MK租车书面确认（Vios，₱3,400）· 预订安达海滩度假村（1月6日）和洛博克河畔度假村（1月7日）。",
-    "6.1. Cebu → Tagbilaran, Ankunft bis ca. 12:30 · 8.1. Tagbilaran → Siquijor 15:20 · 10.1. Siquijor → Cebu (über Tagbilaran).": "1月6日 宿务→塔比拉兰，约12:30前到达 · 1月8日 塔比拉兰→锡基霍尔15:20 · 1月10日 锡基霍尔→宿务（经塔比拉兰）。"
+    "6.1. Cebu → Tagbilaran, Ankunft bis ca. 12:30 · 8.1. Tagbilaran → Siquijor 15:20 · 10.1. Siquijor → Cebu (über Tagbilaran).": "1月6日 宿务→塔比拉兰，约12:30前到达 · 1月8日 塔比拉兰→锡基霍尔15:20 · 1月10日 锡基霍尔→宿务（经塔比拉兰）。",
+    "Bestätigt von Marjorie (MK Car Rental) · ₱3.450 bar bei Übergabe · Übergabe/Rückgabe Hafen Tagbilaran 13:00 · WhatsApp +63 948 051 2632 · keine Kaution · Automatik noch bestätigen lassen · keine Versicherung für Mieter": "Marjorie（MK租车）已确认 · 取车时现金付₱3,450 · 塔比拉兰码头13:00取还车 · WhatsApp +63 948 051 2632 · 无押金 · 待确认自动挡 · 租客无保险",
+    "Loboc Riverside Inn and Restaurant (7.1.)": "洛博克河畔旅馆及餐厅（1月7日）",
+    "7.–8.1., 1 Nacht · Deluxe-Doppelzimmer": "1月7–8日，1晚 · 豪华双人间",
+    "Expedia, bezahlt € 52,61 (Code privat) · Frühstück inkl. 06:30–09:30 · Check-in ab 15:00, Check-out 11:00 · Extras vor Ort nur bar · Poblacion Sawang, Loboc": "Expedia已付€52.61（订单号保密）· 含早餐06:30–09:30 · 15:00后入住，11:00前退房 · 现场额外消费仅收现金 · Poblacion Sawang, Loboc",
+    "Check-in Loboc Riverside Inn am Fluss": "入住河畔的洛博克河畔旅馆",
+    "Bargeld für Extras mitnehmen – vor Ort nur Barzahlung": "带现金付额外费用——现场只收现金",
+    "Abendessen im Hotelrestaurant am Fluss": "在河畔酒店餐厅吃晚餐",
+    "Paddleboard gibt es direkt im Hotel; Frühstück inklusive 06:30–09:30": "酒店有桨板；含早餐06:30–09:30",
+    "Casa.Anda (Airbnb, 6.1.)": "Casa.Anda（爱彼迎，1月6日）",
+    "6.–7.1., 1 Nacht · Anfrage ausstehend": "1月6–7日，1晚 · 待房东确认",
+    "Airbnb, € 28,03 (Code privat) · Gastgeber Niel muss noch bestätigen · ca. 12–15 Min. zu Fuß zum Quinale Beach · Pool, Klimaanlage · Parken an der Straße · Ausweis nach Buchung über Airbnb schicken": "爱彼迎€28.03（订单号保密）· 待房东Niel确认 · 步行约12–15分钟到奎纳莱海滩 · 泳池、空调 · 路边停车 · 预订后通过爱彼迎发送证件",
+    "Anda: Check-in Casa.Anda, Abend am Quinale Beach": "安达：入住Casa.Anda，傍晚在奎纳莱海滩",
+    "Auto an der Straße parken; zum Strand und zum Essen 12–15 Min. zu Fuß": "车停路边；步行12–15分钟到海滩和餐厅",
+    "Abendessen in Anda (zu Fuß, z. B. Anda Food Park)": "在安达吃晚餐（步行，例如安达美食园）",
+    "Casa.Anda: Hat Niel die Buchung bestätigt?": "Casa.Anda：房东Niel确认预订了吗？",
+    "Niel hat bis ca. 16:30 Zeit. Bestätigt: Zeile aus „Meridian_Privat_Anda.txt“ unter Mehr → 🔒 Private Buchungsdaten importieren und Ausweise über Airbnb schicken. Abgelehnt oder keine Antwort: Viva La Rosa Hometel buchen (29 €, Pool, Parkplatz).": "Niel最晚约16:30前答复。已确认：在“更多 → 🔒 私人预订数据”导入Meridian_Privat_Anda.txt中的那一行，并通过爱彼迎发送证件。被拒绝或未答复：改订Viva La Rosa Hometel（29欧元，泳池，停车位）。"
    }
   },
   {
