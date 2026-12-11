@@ -4626,6 +4626,24 @@
      "cur": "EUR",
      "cat": "Flüge",
      "note": "Flug Peking → Cebu → Shanghai, Cathay Pacific (hin & zurück, 2 Personen) — vorab bezahlt"
+    },
+    {
+     "id": "pre-eiswelt",
+     "day": "a16",
+     "amount": 272.12,
+     "cur": "EUR",
+     "cat": "Eintritte & Touren",
+     "note": "Eiswelt Harbin – 2× Express-Pass für Silvester (Trip.com) — vorab bezahlt",
+     "bk": "bk-eiswelt-3112"
+    },
+    {
+     "id": "pre-loboc",
+     "day": "a23",
+     "amount": 52.61,
+     "cur": "EUR",
+     "cat": "Unterkunft",
+     "note": "Loboc Riverside Inn and Restaurant, 1 Nacht (Expedia) — vorab bezahlt",
+     "bk": "bk-loboc-0701"
     }
    ],
    "flights": [
@@ -6250,7 +6268,9 @@
     "Auto an der Straße parken; zum Strand und zum Essen 12–15 Min. zu Fuß": "车停路边；步行12–15分钟到海滩和餐厅",
     "Abendessen in Anda (zu Fuß, z. B. Anda Food Park)": "在安达吃晚餐（步行，例如安达美食园）",
     "Casa.Anda: Hat Niel die Buchung bestätigt?": "Casa.Anda：房东Niel确认预订了吗？",
-    "Niel hat bis ca. 16:30 Zeit. Bestätigt: Zeile aus „Meridian_Privat_Anda.txt“ unter Mehr → 🔒 Private Buchungsdaten importieren und Ausweise über Airbnb schicken. Abgelehnt oder keine Antwort: Viva La Rosa Hometel buchen (29 €, Pool, Parkplatz).": "Niel最晚约16:30前答复。已确认：在“更多 → 🔒 私人预订数据”导入Meridian_Privat_Anda.txt中的那一行，并通过爱彼迎发送证件。被拒绝或未答复：改订Viva La Rosa Hometel（29欧元，泳池，停车位）。"
+    "Niel hat bis ca. 16:30 Zeit. Bestätigt: Zeile aus „Meridian_Privat_Anda.txt“ unter Mehr → 🔒 Private Buchungsdaten importieren und Ausweise über Airbnb schicken. Abgelehnt oder keine Antwort: Viva La Rosa Hometel buchen (29 €, Pool, Parkplatz).": "Niel最晚约16:30前答复。已确认：在“更多 → 🔒 私人预订数据”导入Meridian_Privat_Anda.txt中的那一行，并通过爱彼迎发送证件。被拒绝或未答复：改订Viva La Rosa Hometel（29欧元，泳池，停车位）。",
+    "Eiswelt Harbin – 2× Express-Pass für Silvester (Trip.com) — vorab bezahlt": "哈尔滨冰雪大世界——跨年快速通道票2张（携程）——已预付",
+    "Loboc Riverside Inn and Restaurant, 1 Nacht (Expedia) — vorab bezahlt": "洛博克河畔旅馆及餐厅，1晚（Expedia）——已预付"
    }
   },
   {
