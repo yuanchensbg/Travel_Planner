@@ -572,7 +572,7 @@ input,select,textarea{font-size:16px!important}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
-const APP_VERSION = '2026.12.11-1742';
+const APP_VERSION = '2026.12.11-1752';
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -1142,16 +1142,19 @@ let FUJI = null;
 const fujiStart = () => new Date('2026-12-19T00:00:00+09:00').getTime(), fujiEnd = () => new Date('2026-12-21T12:00:00+09:00').getTime();
 const fujiInRange = () => FUJI_DAYS.length && now() < fujiEnd() && fujiStart() - now() < 16.5 * 864e5;
 async function fujiLoad(force) {
-  if (!fujiInRange()) return; if (!force && S.fujiCache && now() - S.fujiCache.at < 3 * 36e5) { FUJI = S.fujiCache; return; } if (!navigator.onLine) { FUJI = S.fujiCache || null; return; }
-  try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.45&longitude=138.75&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,relative_humidity_2m,precipitation&timezone=Asia%2FTokyo&forecast_days=16')).json();
-    const H = j.hourly, d = {};
-    FUJI_DAYS.forEach((f) => { const sc = (h0, h1) => { const ix = H.time.map((t, i) => [t, i]).filter(([t]) => t.startsWith(f.date) && +t.slice(11, 13) >= h0 && +t.slice(11, 13) <= h1).map(([, i]) => i); if (!ix.length) return null;
-        const av = (k) => ix.reduce((a, i) => a + (H[k][i] || 0), 0) / ix.length;
+  if (!fujiInRange()) return; if (!force && S.fujiCache && S.fujiCache.v === 3 && now() - S.fujiCache.at < 36e5) { FUJI = S.fujiCache; return; } if (!navigator.onLine) { FUJI = S.fujiCache || null; return; }
+  try { const base = 'https://api.open-meteo.com/v1/forecast?latitude=35.50,35.20&longitude=138.76,139.02&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,relative_humidity_2m,precipitation&timezone=Asia%2FTokyo&forecast_days=15';
+    /* ECMWF = dasselbe Wettermodell, das Yr.no (Quelle von isfujivisible.com) für Japan nutzt; sonst Standardmodell */
+    let j = null, src = 'ECMWF'; try { j = await (await fetch(base + '&models=ecmwf_ifs025', { cache: 'no-store' })).json(); const j0 = Array.isArray(j) ? j[0] : j; if (!j0 || !j0.hourly || !(j0.hourly.cloud_cover_low || []).some((x) => x != null)) j = null; } catch (e) { j = null; }
+    if (!j) { j = await (await fetch(base, { cache: 'no-store' })).json(); src = 'Open-Meteo'; }
+    const JN = Array.isArray(j) ? j[0] : j, JS = Array.isArray(j) ? j[1] : null, d = {};
+    FUJI_DAYS.forEach((f) => { const sc = (H, h0, h1) => { if (!H || !H.time) return null; const ix = H.time.map((t, i) => [t, i]).filter(([t]) => t.startsWith(f.date) && +t.slice(11, 13) >= h0 && +t.slice(11, 13) <= h1).map(([, i]) => i); if (!ix.length) return null;
+        const av = (k) => ix.reduce((a, i) => a + ((H[k] || [])[i] || 0), 0) / ix.length;
         return Math.max(0, Math.min(10, Math.round(10 - av('cloud_cover_low') * 0.075 - av('cloud_cover_mid') * 0.045 - av('cloud_cover_high') * 0.012 - Math.max(0, av('relative_humidity_2m') - 85) * 0.05 - av('precipitation') * 3))); };
-      d[f.date] = { am: sc(6, 11), pm: sc(12, 16) }; });
-    FUJI = { at: now(), d }; S.fujiCache = FUJI; await store.set(S); fujiNotify();
+      const HN = JN && JN.hourly, HS = JS && JS.hourly; d[f.date] = { am: sc(HN, 6, 11), pm: sc(HN, 12, 16), sam: sc(HS, 6, 11), spm: sc(HS, 12, 16) }; });
+    FUJI = { at: now(), d, src, v: 3 }; S.fujiCache = FUJI; await store.set(S); fujiNotify();
     const v = (document.querySelector('.view.on') || {}).id; if (v === 'v-plan') plan(); } catch (e) { FUJI = S.fujiCache || null; } }
-const fujiLvl = (x) => x == null ? ['–', 'var(--muted)', 'noch keine Daten'] : x >= 8 ? ['●', '#2E8B57', 'gut sichtbar'] : x >= 6 ? ['●', '#C9A227', 'teilweise'] : ['●', '#B83A2E', 'eher nicht'];
+const fujiLvl = (x) => x == null ? ['–', 'var(--muted)', 'noch keine Daten'] : x >= 8 ? ['●', '#2E8B57', 'sichtbar'] : x >= 6 ? ['●', '#4A7BD0', 'teilweise'] : x >= 4 ? ['●', '#C9A227', 'kaum'] : ['●', '#B83A2E', 'nicht sichtbar'];
 function fujiRec() { if (!FUJI) return null; const g = (dt, k) => (FUJI.d[dt] || {})[k];
   const a19 = g('2026-12-19', 'am'), p19 = g('2026-12-19', 'pm'), a20 = g('2026-12-20', 'am'), p20 = g('2026-12-20', 'pm'), a21 = g('2026-12-21', 'am');
   if ([a20, p20, a21].some((x) => x == null)) return null;
@@ -1189,13 +1192,20 @@ document.addEventListener('click', async (e) => { const b = e.target.closest && 
   if (k !== 'A' && !confirm('Tag 5 und 6 im Plan entsprechend ändern? Rückgängig ist jederzeit möglich.')) return; await fujiApply(k); });
 function fujiNotify() { const r = fujiRec(); if (!r || VIEWER) return; if (S.settings.fujiRecSeen !== r.opt) { FUJI_NEW = true; toast('🗻 Neue Fuji-Empfehlung: Option ' + r.opt); } }
 let FUJI_NEW = false;
+
+/* Seitenwechsel: ihr schaut von Norden (Kawaguchi-See). Ist der Süden deutlich besser, Alternative vorschlagen */
+function fujiSideHint() { if (!FUJI) return ''; const out = [];
+  FUJI_DAYS.forEach((f) => { if (f.id !== 'a05' && f.id !== 'a06') return; const r = FUJI.d[f.date] || {}; ['am', 'pm'].forEach((k) => { if (!f.slots.includes(k)) return; const n = r[k], sv = r['s' + k]; if (n == null || sv == null) return;
+    if (n < 6 && sv >= 6 && sv - n >= 2) out.push(`${new Date(f.date + 'T12:00:00').toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric' })} ${k === 'am' ? 'morgens' : 'nachmittags'}`); }); });
+  if (!out.length) return '';
+  return `🔄 Seite wechseln? Ihr schaut vom Kawaguchi-See (Nordseite). ${out.join(', ')} ist die Südseite deutlich besser: Tanuki-See bei Fujinomiya ca. 50 Min. Fahrt, Ashi-See/Hakone ca. 1¼ Std. (geschätzt). Am 21.12. lohnt sich das nicht, weil ihr danach nach Norden zu den Schneeaffen fahrt — am 20.12. mit dem Auto gut machbar.`; }
 function fujiRows() { return FUJI_DAYS.map((f) => { const r = (FUJI && FUJI.d[f.date]) || {}, dt = new Date(f.date + 'T12:00:00');
-  return `<div class="fjrow"><div><b>${dt.toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric' })}</b><small>${esc(f.what)}</small></div><div class="fjs">${['am', 'pm'].map((k) => { if (!f.slots.includes(k)) return '<span class="fjc off"></span>'; const [dot, c, lab] = fujiLvl(r[k]); return `<span class="fjc"><i style="color:${c}">${dot}</i>${k === 'am' ? 'Morgen' : 'Nachm.'}<em>${lab}</em></span>`; }).join('')}</div></div>`; }).join(''); }
+  return `<div class="fjrow"><div><b>${dt.toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric' })}</b><small>${esc(f.what)}</small></div><div class="fjs">${['am', 'pm'].map((k) => { if (!f.slots.includes(k)) return '<span class="fjc off"></span>'; const [dot, c, lab] = fujiLvl(r[k]), sv = r['s' + k], [sd, scol, slab] = fujiLvl(sv); return `<span class="fjc"><i style="color:${c}">${dot}</i>${k === 'am' ? 'Morgen' : 'Nachm.'}<em>${lab}</em>${sv != null ? `<small style="display:block;color:var(--muted)">Süd: <i style="color:${scol};font-style:normal">${sd}</i> ${slab}</small>` : ''}</span>`; }).join('')}</div></div>`; }).join(''); }
 function fujiLinksHtml() { return `<div class="rowbtns" style="margin-top:8px;flex-wrap:wrap">${FUJI_LINKS.map(([n, u]) => `<a class="btn small" href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`; }
 function fujiCard() { if (VIEWER || !fujiInRange()) return ''; return `<div class="block fjcard ${FUJI_NEW ? 'new' : ''}" style="margin:0 0 12px"><p style="margin:0 0 8px;font-weight:700">🗻 Fuji-Ampel${FUJI_NEW ? ' <span class="fjtag">neue Empfehlung</span>' : ''}</p>${fujiRows()}
-  <p class="small" style="margin:10px 0 0">${esc(fujiAdvice() || 'Prognose wird geladen …')}</p><p class="meta small" style="margin:6px 0 0">Eigene Schätzung aus den Wolkendaten am Fuji${FUJI ? ', Stand ' + new Date(FUJI.at).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) : ''}. Genauer: die beiden Fuji-Seiten — neue Werte täglich gegen 16 Uhr japanischer Zeit.</p>${fujiLinksHtml()}${FUJI ? fujiOptsHtml() : ''}${FUJI_NEW ? '<div class="rowbtns" style="margin-top:8px"><button class="btn small" id="fj-seen">Gelesen</button></div>' : ''}</div>`; }
+  <p class="small" style="margin:10px 0 0">${esc(fujiAdvice() || 'Prognose wird geladen …')}</p>${fujiSideHint() ? `<p class="small" style="margin:8px 0 0;font-weight:600">${esc(fujiSideHint())}</p>` : ''}<p class="meta small" style="margin:6px 0 0">Nordseite = euer Standort Kawaguchi-See, Süd = Ashi-See/Hakone zum Vergleich. Eigene Berechnung aus Wolkendaten (${esc((FUJI && FUJI.src) || 'ECMWF')}), wird stündlich neu geladen${FUJI ? ' · Stand ' + new Date(FUJI.at).toLocaleString('de-AT', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}. isfujivisible.com rechnet mit eigenem Verfahren — bei Abweichung gilt im Zweifel isfujivisible plus Live-Kamera.</p><div class="rowbtns" style="margin-top:6px"><button class="btn small" data-fj-reload="1">↻ Jetzt aktualisieren</button></div>${fujiLinksHtml()}${FUJI ? fujiOptsHtml() : ''}${FUJI_NEW ? '<div class="rowbtns" style="margin-top:8px"><button class="btn small" id="fj-seen">Gelesen</button></div>' : ''}</div>`; }
 function fujiBlock(d) { const f = FUJI_DAYS.find((x) => x.id === d.id); if (!f || VIEWER) return ''; const inR = fujiInRange();
-  return `<div class="block"><h3>🗻 Fuji-Sicht</h3>${inR ? fujiRows() + `<p class="small" style="margin:10px 0 0">${esc(fujiAdvice())}</p>` + (FUJI ? fujiOptsHtml() : '') : `<p class="small" style="margin:0">Ab dem 3.12. erscheint die Ampel, ab dem 6.12. mit Empfehlung und Umplanungs-Optionen. Im Dezember war der Fuji von Kawaguchiko aus an rund 87 % der Tage zumindest teilweise zu sehen — morgens deutlich öfter als nachmittags.</p>`}${fujiLinksHtml()}</div>`; }
+  return `<div class="block"><h3>🗻 Fuji-Sicht</h3>${inR ? fujiRows() + `<p class="small" style="margin:10px 0 0">${esc(fujiAdvice())}</p>` + (fujiSideHint() ? `<p class="small" style="margin:8px 0 0;font-weight:600">${esc(fujiSideHint())}</p>` : '') + (FUJI ? fujiOptsHtml() : '') : `<p class="small" style="margin:0">Ab dem 3.12. erscheint die Ampel, ab dem 6.12. mit Empfehlung und Umplanungs-Optionen. Im Dezember war der Fuji von Kawaguchiko aus an rund 87 % der Tage zumindest teilweise zu sehen — morgens deutlich öfter als nachmittags.</p>`}${fujiLinksHtml()}</div>`; }
 
 /* ================= Alternativen tauschen: Vergleich von Zeit und Geld ================= */
 const durMin = (t) => { if (!t) return null; const x = String(t).replace(',', '.'); let m = 0, hit = false; const h = /(\d+(?:\.\d+)?)\s*h/.exec(x), mi = /(\d+)\s*Min/i.exec(x); if (h) { m += parseFloat(h[1]) * 60; hit = true; } if (mi) { m += +mi[1]; hit = true; } return hit ? Math.round(m) : null; };
@@ -3764,6 +3774,8 @@ async function remPopup(force) { if (VIEWER || !S || !S.bookings || document.get
   draw();
   ov.addEventListener('click', async (e) => { const d = e.target.closest('[data-rp-done]'); if (d) { await setMap('bookings', 'rem:' + d.dataset.rpDone, { done: true }); draw(); return; }
     if (e.target.closest('[data-rp="x"]') || e.target === ov) ov.remove(); }); }
+document.addEventListener('click', async (e) => { const b = e.target.closest('[data-fj-reload]'); if (!b) return; b.disabled = true; b.textContent = 'Lädt …'; try { await fujiLoad(true); } catch (x) {} const sd = $('#sheet-in') && $('#sheet-in').dataset.day; if (sd && $('#sheet').classList.contains('open')) openDay(sd); else plan(); toast('Fuji-Prognose aktualisiert'); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { try { fujiLoad(); } catch (e) {} } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !navigator.webdriver) setTimeout(() => { try { remPopup(); } catch (e) {} }, 800); });
 setTimeout(function remBoot() { try { if (navigator.webdriver) return; /* automatische Tests nicht blockieren */ if (typeof S === 'undefined' || !S || !S.bookings) return setTimeout(remBoot, 800); remPopup(true); } catch (e) {} }, 2500);
 /* ================= Sicherungen ================= */
