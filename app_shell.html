@@ -2289,11 +2289,22 @@ function viewerPrune() { if (!VIEWER) return; $$('#sheet-in .block').forEach((bl
 const BF_TXT = { inkl: 'Frühstück inklusive', extra: 'Frühstück gegen Aufpreis', nein: 'kein Frühstück' };
 function accBlock(d) { const l = days(), k = idx(d.id);
   if (/Flugzeug|Heimflug|Schlafwagen|Nachtzug|Nachtbus/i.test(d.night || '')) return `<div class="block" data-fk="acc"><h3>🏨 Unterkunft</h3><p class="meta" style="margin:0">Heute keine Unterkunft nötig — ${esc(d.night)}.</p></div>`;
-  const b = nightBk(d), legacy = !b && S.hotels[baseOf(d)] && S.hotels[baseOf(d)].text;
+  /* gleiche Quelle wie die Buchungszentrale: Aufenthalt (alle Nächte am selben Ort) + Checklisten-Buchung + eigene Buchungen */
+  const hn = needsOf(d.id).find((x) => x.grp === 'hotel'), ck = hn && hn.ck;
+  const sA = hn ? dayById(hn.dayIds[0]) : d, sZ = hn ? (l[idx(hn.dayIds[hn.dayIds.length - 1]) + 1] || null) : (l[k + 1] || null);
+  const accAttrs = `data-acc-from="${sA ? sA.id : d.id}" data-acc-to="${sZ ? sZ.id : ''}" data-acc-ck="${ck ? ck.id : ''}"`;
+  const b = nightBk(d) || (hn ? live(S.bk2 || []).filter((x) => x.kind === 'Unterkunft').find((x) => hn.dayIds.includes(x.fromDay)) : null) || null, legacy = !b && S.hotels[baseOf(d)] && S.hotels[baseOf(d)].text;
+  if (!b && hn && hn.ok && ck) { const nn = hn.nights || 1;
+    return `<div class="block" data-fk="acc" data-fm="${VIEWER ? '' : 'gebucht'}"><h3>🏨 Unterkunft</h3>
+    <p style="margin:0 0 6px"><b>${esc(ck.what)}</b> ${VIEWER ? '' : '<span class="accst ok">✓ gebucht</span>'}</p>
+    <div class="accr"><span>🌙</span><span>${nn} ${nn === 1 ? 'Nacht' : 'Nächte'}${sA ? ` · ${esc(sA.ds)}${sZ ? ' – ' + esc(sZ.ds) : ''}` : ''}${sA && sA.id === d.id ? ' · <b>heute Check-in</b>' : ''}${sZ && idx(sZ.id) === k + 1 ? ' · morgen Check-out' : ''}</span></div>
+    ${ck.when ? `<div class="accr"><span>🕒</span><span>${esc(ck.when)}</span></div>` : ''}
+    ${ck.note && !VIEWER ? `<div class="accr"><span>📝</span><span>${esc(ck.note)}</span></div>` : ''}
+    ${VIEWER ? '' : `<p class="meta small" style="margin:6px 0 0">Adresse, Preis, Buchungscode, Frühstück und Storno noch nicht erfasst.</p><div class="rowbtns" style="margin-top:8px"><button class="btn small primary" data-acc-fill="1" ${accAttrs}>Details ergänzen</button></div>`}</div>`; }
   if (!b) return `<div class="block" data-fk="acc" data-fm="${legacy ? 'eingetragen' : 'offen'}"><h3>🏨 Unterkunft</h3>
     ${legacy ? `<p style="margin:0"><b>${esc(legacy)}</b></p><p class="meta small" style="margin:4px 0 0">Nur als Kurztext eingetragen — für Adresse, Frühstück und Storno als Buchung erfassen.</p>` : `<p class="meta" style="margin:0"><span class="accst open">offen</span> Für die Nacht in ${esc(d.night)} ist noch keine Unterkunft eingetragen.</p>`}
-    ${VIEWER ? '' : `<div class="rowbtns" style="margin-top:8px"><button class="btn small primary" data-acc-new="1">＋ Unterkunft eintragen</button></div>`}</div>`;
-  const a = dayById(b.fromDay), z = dayById(b.toDay) || (l[idx(b.fromDay) + 1] || null), n = z && a ? Math.max(1, idx(z.id) - idx(a.id)) : 1, pay = payOf(b);
+    ${VIEWER ? '' : `<div class="rowbtns" style="margin-top:8px"><button class="btn small primary" data-acc-new="1" ${accAttrs}>＋ Unterkunft eintragen</button></div>`}</div>`;
+  const a = dayById(b.fromDay), z = dayById(b.toDay) || (hn && hn.dayIds.includes(b.fromDay) ? sZ : null) || (l[idx(b.fromDay) + 1] || null), n = z && a ? Math.max(1, idx(z.id) - idx(a.id)) : 1, pay = payOf(b);
   const st = pay === 'full' ? '✓ gebucht · bezahlt' : pay === 'part' ? '✓ gebucht · teilweise bezahlt' : '✓ gebucht';
   const row = (ic, t) => t ? `<div class="accr"><span>${ic}</span><span>${t}</span></div>` : '';
   const isFirst = a && a.id === d.id, isLastNight = z && idx(z.id) === k + 1;
@@ -2358,7 +2369,8 @@ function openDay(id) { setTimeout(viewerPrune, 0); if (VIEWER) queueMicrotask(vi
     <button class="btn" id="insAfter">Neuen Tag danach einfügen</button><button class="btn" id="delDay">Tag löschen</button></div></div>
   <div class="nav2"><button class="btn" id="prev" ${i === 0 ? 'disabled' : ''}>Vorheriger Tag</button><button class="btn" id="next" ${i === l.length - 1 ? 'disabled' : ''}>Nächster Tag</button></div>`;
   $('#sheet-in').dataset.day = id; foldBlocks($('#sheet-in'));
-  $$('[data-acc-new]').forEach((b) => b.onclick = () => openBkEd({ kind: 'Unterkunft', fromDay: id, toDay: (l[i + 1] || {}).id || '' }));
+  const accNew = (b) => { const ck = (T.bookings || []).find((x) => x.id === b.dataset.accCk); return openBkEd({ kind: 'Unterkunft', fromDay: b.dataset.accFrom || id, toDay: b.dataset.accTo || (l[i + 1] || {}).id || '', ...(ck ? { checkId: ck.id, title: String(ck.what || '').replace(/\s*\(\d.*\)\s*$/, ''), note: ck.note || '' } : {}) }); };
+  $$('[data-acc-new],[data-acc-fill]').forEach((b) => b.onclick = () => accNew(b));
   $$('[data-acc-ed]').forEach((b) => b.onclick = () => { const r = live(S.bk2 || []).find((x) => x.id === b.dataset.accEd); if (r) openBkEd(r); });
   const sh = $('#sheet'); if (!sh.classList.contains('open')) { sh.classList.add('open'); sh.scrollTop = 0; }
   $('#close').onclick = closeDay; $('#prev').onclick = () => { openDay(l[i - 1].id); sh.scrollTop = 0; }; $('#next').onclick = () => { openDay(l[i + 1].id); sh.scrollTop = 0; };
@@ -4310,8 +4322,11 @@ $$('.tab').forEach((b) => b.onclick = () => { if (b.dataset.v === 'plan') RET = 
   if (!VIEWER && (T.prepaid || []).length) { let n = 0;
     for (const x of S.expenses) if (x.pre && !x.deleted && x.cat === 'Transport' && /Flug/.test(x.note || '')) { await upsert('expenses', Object.assign({}, x, { cat: 'Flüge' })); }
     for (const p of T.prepaid) { const x = S.expenses.find((e) => e.id === p.id && !e.deleted); if (x && x.pre && p.was && x.amount === p.was.amount && x.cur === p.was.cur) await upsert('expenses', Object.assign({}, x, { amount: p.amount, cur: p.cur, eur: p.cur === 'EUR' ? p.amount : null })); }
-    for (const p of T.prepaid) if (!S.expenses.some((x) => x.id === p.id)) { await upsert('expenses', { id: p.id, amount: p.amount, cur: p.cur, eur: p.cur === 'EUR' ? p.amount : null, cat: p.cat, payer: 0, split: 'beide', pct: 0, amt0: 0, day: p.day, note: p.note, pre: true }); n++; }
+    /* keine Doppelten: wenn die verknüpfte Buchung (oder ein gleich hoher Posten am selben Tag) schon als Ausgabe da ist, nicht nochmal anlegen */
+    const preDup = (p) => S.expenses.some((x) => !x.deleted && ((p.bk && (x.id === 'bx-' + p.bk || x.bk === p.bk)) || (Math.abs((+x.amount || 0) - p.amount) < 0.01 && (x.cur || 'EUR') === p.cur && (!x.day || x.day === p.day))));
+    for (const p of T.prepaid) if (!S.expenses.some((x) => x.id === p.id) && !preDup(p)) { await upsert('expenses', { id: p.id, amount: p.amount, cur: p.cur, eur: p.cur === 'EUR' ? p.amount : null, cat: p.cat, payer: 0, split: 'beide', pct: 0, amt0: 0, day: p.day, note: p.note, pre: true }); n++; }
     if (n) setTimeout(() => toast(`${n} bereits bezahlte Buchungen in die Ausgaben übernommen`), 1800); }
+  if (!VIEWER && (S.bk2 || []).length) { for (const b of live(S.bk2)) { if (!(b.price > 0) || payOf(b) === 'none') continue; if ((T.prepaid || []).some((p) => p.bk === b.id) && S.expenses.some((x) => !x.deleted && (T.prepaid || []).some((p) => p.bk === b.id && p.id === x.id))) continue; if (!S.expenses.some((x) => x.id === 'bx-' + b.id)) { try { await syncBkExp(b, true); } catch (e) {} } } }
   if (!VIEWER) { for (const x of live(S.expenses)) if (x.cur !== 'EUR' && (x.eur == null || x.eur === '') && !eurAtOk(x)) await upsert('expenses', Object.assign({}, x, { eurAt: +(x.amount / rate(x.cur)).toFixed(2), eurAtFor: x.amount + '|' + x.cur })); }
   if (T.planVersion && S.planVersion !== T.planVersion) { const had = !!S.plan;
     if (had) { await snapshot('vor neuem Reiseplan', true); S.plan = null; S.planResetAt = now(); }
